@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import ProtectedTopNav from "@/components/ui/ProtectedTopNav";
 import { NAVIGATION } from "@/config/navigation";
 import { ROUTES } from "@/config/routes";
 
@@ -50,14 +51,7 @@ export default function ProtectedLayout({
       </aside>
 
       <div className="flex flex-1 flex-col">
-        <header className="flex h-14 items-center border-b border-border bg-bg-white px-4 sm:px-6">
-          <Link
-            href={ROUTES.dashboard}
-            className="text-sm font-semibold text-text-dark md:hidden"
-          >
-            P-P NEXUS
-          </Link>
-        </header>
+        <ProtectedTopNav />
         <main className="flex-1 overflow-y-auto bg-bg-page p-4 sm:p-6">
           {children}
         </main>
