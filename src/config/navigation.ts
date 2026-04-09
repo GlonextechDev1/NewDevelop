@@ -112,6 +112,27 @@ export const NAVIGATION: NavGroup[] = [
   },
 ];
 
+/**
+ * Cap for the horizontal family nav prototype: first N entries of
+ * {@link NAVIGATION} render as primary tabs; the rest are represented by the
+ * overflow control in `ProtectedFamilyNav`. Increase only if product accepts
+ * more than five visible family labels.
+ */
+export const FAMILY_NAV_MAX_VISIBLE = 5;
+
+/**
+ * Whether the current URL belongs to this sidebar group. Used by the
+ * horizontal family nav for active styling and matches any non-hidden item:
+ * exact `pathname === href` or nested routes under that href.
+ */
+export function isNavGroupActive(group: NavGroup, pathname: string): boolean {
+  return group.items.some(
+    (item) =>
+      !item.hidden &&
+      (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+  );
+}
+
 /** Flat list of all visible nav items — useful for search, breadcrumbs, etc. */
 export function flatNavItems(): NavItem[] {
   return NAVIGATION.flatMap((group) =>

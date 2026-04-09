@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import ProtectedFamilyNav from "@/components/ui/ProtectedFamilyNav";
 import ProtectedTopNav from "@/components/ui/ProtectedTopNav";
 import { NAVIGATION } from "@/config/navigation";
 import { ROUTES } from "@/config/routes";
@@ -52,6 +53,7 @@ export default function ProtectedLayout({
 
       <div className="flex flex-1 flex-col">
         <ProtectedTopNav />
+        <ProtectedFamilyNav />
         <main className="flex-1 overflow-y-auto bg-bg-page p-4 sm:p-6">
           {children}
         </main>
