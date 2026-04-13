@@ -1,102 +1,369 @@
-import { Bell, MoreHorizontal, Search, User } from "lucide-react";
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  Bell,
+  HelpCircle,
+  LogOut,
+  Menu,
+  MoreVertical,
+  Search,
+  Settings,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 import logo from "@/assets/logo.svg";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { ROUTES } from "@/config/routes";
+import { getProtectedPageTitle } from "@/lib/page-title";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/AuthProvider";
+
+/* ── Shared ────────────────────────────────────────────────────────────── */
 
 const iconBtn =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-mid transition-colors hover:bg-teal-pale hover:text-teal-dark";
+  "relative inline-flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-foreground-secondary transition-colors hover:bg-white/40 hover:text-secondary";
 
-/**
- * Static prototype top bar for the protected app shell (PD-190). Not wired to
- * real search, notifications, or account APIs — placeholders only.
- *
- * **Regions (left → right):**
- * - **Logo** — `logo.svg` + “P-P NEXUS” (text hidden below `sm` to save width; link has `aria-label`).
- * - **Search** — Read-only field with icon (`md+`). Below `md`, a search icon button stands in for the same slot.
- * - **Notifications** — Bell icon button, no action.
- * - **Ellipsis** — More-horizontal icon button, no action.
- * - **Avatar** — Circular teal badge with user icon, no action.
- *
- * **Conventions:** All non-logo controls use `type="button"` and explicit
- * `aria-label` values ending in “(placeholder)” where applicable. Replace
- * this component when implementing real global search and account menus.
- */
-export default function ProtectedTopNav() {
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  const first = parts[0] ?? "";
+  if (parts.length === 1) return first.slice(0, 2).toUpperCase();
+  const last = parts[parts.length - 1] ?? "";
+  return `${first[0] ?? ""}${last[0] ?? ""}`.toUpperCase();
+}
+
+/* ── Mobile search overlay ─────────────────────────────────────────────── */
+
+function MobileSearchOverlay({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const reduceMotion = useReducedMotion();
+  const stableClose = useCallback(() => onClose(), [onClose]);
+
+  useEffect(() => {
+    if (open) {
+      const t = setTimeout(() => inputRef.current?.focus(), 80);
+      return () => clearTimeout(t);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") stableClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, stableClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="absolute inset-0 z-30 flex items-center gap-sm px-tight sm:px-lg"
+          style={{
+            background:
+              "color-mix(in srgb, var(--color-card) 88%, transparent)",
+            backdropFilter: "blur(20px) saturate(180%)",
+            WebkitBackdropFilter: "blur(20px) saturate(180%)",
+          }}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduceMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.15 }}
+        >
+          <SearchInput
+            ref={inputRef}
+            placeholder="Search records, providers…"
+            aria-label="Search"
+            className="flex-1 border-border bg-white/70 shadow-sm"
+          />
+          <button
+            type="button"
+            aria-label="Close search"
+            className={iconBtn}
+            onClick={stableClose}
+          >
+            <X className="size-[18px]" strokeWidth={2} />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ── Overflow (ellipsis) menu ──────────────────────────────────────────── */
+
+const overflowItem =
+  "flex w-full items-center gap-sm rounded-md px-tight py-sm text-left text-sm font-medium text-foreground transition-colors hover:bg-teal-pale";
+
+function TopNavOverflowMenu() {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const menuId = useId();
+  const { logout } = useAuth();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="relative" ref={wrapRef}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        className={iconBtn}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <MoreVertical className="size-[18px]" strokeWidth={2} aria-hidden />
+        <span className="sr-only">More actions</span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id={menuId}
+            role="menu"
+            aria-orientation="vertical"
+            initial={reduceMotion ? false : { opacity: 0, y: -4, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={
+              reduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.97 }
+            }
+            transition={{
+              duration: reduceMotion ? 0 : 0.16,
+              ease: "easeOut",
+            }}
+            className="absolute right-0 top-[calc(100%+6px)] z-[60] w-56 rounded-lg border border-border bg-card py-xs shadow-lg"
+          >
+            <Link
+              href={ROUTES.settings}
+              role="menuitem"
+              className={overflowItem}
+              onClick={() => setOpen(false)}
+            >
+              <Settings className="size-4 shrink-0 opacity-60" aria-hidden />
+              Settings
+            </Link>
+            <Link
+              href={ROUTES.help}
+              role="menuitem"
+              className={overflowItem}
+              onClick={() => setOpen(false)}
+            >
+              <HelpCircle className="size-4 shrink-0 opacity-60" aria-hidden />
+              Help
+            </Link>
+            <div className="my-xs mx-tight border-t border-border" />
+            <button
+              type="button"
+              role="menuitem"
+              className={cn(overflowItem, "w-full text-left text-error hover:bg-error/8")}
+              onClick={() => {
+                setOpen(false);
+                void logout();
+              }}
+            >
+              <LogOut className="size-4 shrink-0 opacity-70" aria-hidden />
+              Log out
+            </button>
+            <div
+              className="px-tight py-xs text-[11px] leading-snug text-muted-foreground"
+              role="note"
+            >
+              More actions coming soon.
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ── Main top nav bar ──────────────────────────────────────────────────── */
+
+interface ProtectedTopNavProps {
+  onMenuClick?: () => void;
+}
+
+export default function ProtectedTopNav({ onMenuClick }: ProtectedTopNavProps) {
+  const pathname = usePathname() ?? "";
+  const pageTitle = getProtectedPageTitle(pathname);
+  const { user } = useAuth();
+  const reduceMotion = useReducedMotion();
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+
+  const displayName = user?.name ?? "Account";
+  const initials = user ? getInitials(user.name) : "?";
+
   return (
     <header
-      className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-bg-white px-3 sm:gap-3 sm:px-6"
+      className={cn(
+        "relative z-30 flex h-14 shrink-0 items-center border-b px-tight sm:px-lg",
+        "pt-[max(0px,env(safe-area-inset-top))]",
+      )}
+      style={{
+        background: "color-mix(in srgb, var(--color-card) 60%, transparent)",
+        backdropFilter: "blur(20px) saturate(180%)",
+        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        borderColor: "color-mix(in srgb, var(--color-border) 50%, transparent)",
+      }}
       role="banner"
     >
-      <Link
-        href={ROUTES.dashboard}
-        className="flex min-w-0 shrink-0 items-center gap-2 rounded-lg outline-offset-2"
-        aria-label="P-P NEXUS home"
-      >
-        <Image
-          src={logo}
-          alt=""
-          width={28}
-          height={28}
-          className="shrink-0"
-          priority
-        />
-        <span className="hidden truncate text-sm font-extrabold tracking-wider text-teal-dark sm:inline">
-          P-P NEXUS
-        </span>
-      </Link>
+      {/* Soft ambient radials behind the glass */}
+      <div
+        className="pointer-events-none absolute -left-16 -top-20 size-[260px] rounded-full opacity-40"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(38,168,130,0.22) 0%, transparent 70%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -bottom-16 right-32 size-[200px] rounded-full opacity-30"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(38,168,130,0.18) 0%, transparent 70%)",
+        }}
+        aria-hidden
+      />
 
-      <div className="relative hidden min-w-0 flex-1 md:block">
-        <Search
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-gray"
-          aria-hidden
-        />
-        <input
-          type="search"
-          readOnly
-          tabIndex={-1}
-          placeholder="Search records, providers…"
-          aria-label="Search (placeholder)"
-          className={cn(
-            "w-full max-w-xl rounded-lg border border-border bg-bg-page py-2 pr-3 pl-9 text-sm text-text-dark",
-            "placeholder:text-text-gray",
-            "outline-none",
-          )}
+      {/* Subtle animated highlight line at top edge */}
+      <motion.div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        aria-hidden
+        initial={false}
+        animate={reduceMotion ? {} : { opacity: [0.25, 0.55, 0.25] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.65) 50%, transparent 90%)",
+        }}
+      />
+
+      {/* Mobile search overlay (sits inside header, above bar content) */}
+      <MobileSearchOverlay
+        open={mobileSearchOpen}
+        onClose={() => setMobileSearchOpen(false)}
+      />
+
+      {/* ── Left: hamburger + logo ────────────────────────────────────── */}
+      <div className="flex shrink-0 items-center gap-sm">
+        {onMenuClick && (
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            className={cn(iconBtn, "md:hidden")}
+            onClick={onMenuClick}
+          >
+            <Menu className="size-5" strokeWidth={2} />
+          </button>
+        )}
+
+        <Link
+          href={ROUTES.dashboard}
+          className="flex shrink-0 items-center gap-sm rounded-lg outline-offset-2"
+          aria-label="P-P NEXUS home"
+        >
+          <Image
+            src={logo}
+            alt=""
+            width={28}
+            height={28}
+            className="shrink-0"
+            priority
+          />
+          <span className="truncate text-sm font-extrabold tracking-wider text-secondary md:hidden">
+            P-P NEXUS
+          </span>
+        </Link>
+
+        <span className="mx-xs hidden h-5 w-px bg-border/60 sm:block" aria-hidden />
+
+        <p className="hidden max-w-[200px] truncate text-sm font-semibold text-foreground sm:block lg:max-w-xs">
+          {pageTitle}
+        </p>
+      </div>
+
+      {/* ── Center: desktop search ────────────────────────────────────── */}
+      <div className="mx-md hidden min-w-0 flex-1 md:flex">
+        <SearchInput
+          placeholder="Search medical history, documents, or providers…"
+          aria-label="Search"
+          className="w-full max-w-xl border-border/60 bg-white/50 shadow-sm"
         />
       </div>
 
-      <button
-        type="button"
-        aria-label="Search (placeholder)"
-        className={cn(iconBtn, "md:hidden")}
-      >
-        <Search className="size-[18px]" strokeWidth={2} />
-      </button>
+      {/* ── Right: actions ────────────────────────────────────────────── */}
+      <div className="ml-auto flex shrink-0 items-center gap-xs sm:gap-sm">
+        {/* Mobile search trigger */}
+        <button
+          type="button"
+          aria-label="Open search"
+          className={cn(iconBtn, "md:hidden")}
+          onClick={() => setMobileSearchOpen(true)}
+        >
+          <Search className="size-[18px]" strokeWidth={2} />
+        </button>
 
-      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-        <button
+        {/* Notifications */}
+        <motion.button
           type="button"
-          aria-label="Notifications (placeholder)"
+          aria-label="Notifications, unread items available"
           className={iconBtn}
+          whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 22 }}
         >
-          <Bell className="size-[18px]" strokeWidth={2} />
-        </button>
-        <button
-          type="button"
-          aria-label="More options (placeholder)"
-          className={iconBtn}
+          <Bell className="size-[18px]" strokeWidth={2} aria-hidden />
+          <span
+            className="absolute right-1.5 top-1.5 size-2 rounded-full bg-error ring-2 ring-white/80"
+            aria-hidden
+          />
+        </motion.button>
+
+        {/* Ellipsis menu */}
+        <TopNavOverflowMenu />
+
+        {/* Avatar with initials */}
+        <Link
+          href={ROUTES.settings}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white shadow-sm transition-shadow hover:shadow-md"
+          aria-label={`Account — ${displayName}`}
+          title={displayName}
         >
-          <MoreHorizontal className="size-[18px]" strokeWidth={2} />
-        </button>
-        <button
-          type="button"
-          aria-label="Account (placeholder)"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-pale text-teal-dark transition-colors hover:bg-teal-mid/20"
-        >
-          <User className="size-[18px]" strokeWidth={2} />
-        </button>
+          {initials}
+        </Link>
       </div>
     </header>
   );

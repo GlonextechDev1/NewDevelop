@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
@@ -107,20 +108,13 @@ export default function EmptyState({
 
       {hasCta &&
         (ctaHref ? (
-          <Link
-            href={ctaHref}
-            className="mt-6 inline-flex items-center rounded-lg bg-teal-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-mid"
-          >
-            {ctaLabel}
-          </Link>
+          <Button asChild className="mt-6">
+            <Link href={ctaHref}>{ctaLabel}</Link>
+          </Button>
         ) : (
-          <button
-            type="button"
-            onClick={ctaAction}
-            className="mt-6 inline-flex items-center rounded-lg bg-teal-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-mid"
-          >
+          <Button type="button" onClick={ctaAction} className="mt-6">
             {ctaLabel}
-          </button>
+          </Button>
         ))}
     </div>
   );

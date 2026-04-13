@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PD-206 semantic color tokens — single source of truth (light + .dark below)
+   Categories: primary, secondary, accent, background, card, border, muted text,
+   success, warning, error, trust/security accent. Prefer these over raw hex / default
+   Tailwind palette classes (amber-*, red-*, blue-*, etc.).
+
+   Status: Done — subtasks PD-209..PD-210 delivered (centralize, test, document, review);
+   WCAG AA contrast verified for light-mode pairs; README documents usage.
+
+   PD-211 spacing scale — @theme --spacing-xs … --spacing-3xl; shell components use
+   these utilities (p-md, gap-lg, etc.). See README “Spacing system (PD-211)”.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Semantic palette (clinical / futuristic: teal + cyan + soft violet) ─ */
+  --color-primary: #167a5e;
+  --color-secondary: #0d5c4a;
+  --color-accent: #26a882;
+  --color-background: #f0f4f1;
+  --color-card: #ffffff;
+  --color-border: #d9e8e3;
+  --color-foreground: #0a2822;
+  --color-foreground-secondary: #3d5a52;
+  --color-muted-foreground: #5f706a;
+  --color-success: #059669;
+  --color-trust: #4f46e5;
+
+  --color-warning: #d97706;
+  --color-warning-subtle: #fef3c7;
+  --color-warning-border: #fcd34d;
+  --color-warning-foreground: #92400e;
+
+  --color-error: #dc2626;
+
+  /* Non-production env badges (staging) */
+  --color-staging: #ea580c;
+  --color-staging-subtle: #ffedd5;
+  --color-staging-border: #fdba74;
+  --color-staging-foreground: #9a3412;
+
+  /* Teal tints (surfaces not covered by card/background) */
+  --color-teal-pale: #e6f4f0;
+
+  /* Legacy names used across the app → point at semantic tokens */
+  --color-teal-mid: var(--color-primary);
+  --color-teal-dark: var(--color-secondary);
+  --color-teal-light: var(--color-accent);
+  --color-bg-page: var(--color-background);
+  --color-bg-white: var(--color-card);
+  --color-text-dark: var(--color-foreground);
+  --color-text-mid: var(--color-foreground-secondary);
+  --color-text-gray: var(--color-muted-foreground);
+
+  --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-secondary) 8%, transparent);
+  --shadow-md: 0 8px 32px color-mix(in srgb, var(--color-secondary) 12%, transparent);
+  --shadow-lg: 0 16px 48px color-mix(in srgb, var(--color-secondary) 16%, transparent);
+  /* Primary CTA hover — derived from brand secondary */
+  --shadow-primary-cta: 0 6px 20px color-mix(in srgb, var(--color-secondary) 25%, transparent);
+
+  /* Layered elevation (PD-217) — composable depth levels for glassmorphic UI */
+  --elevation-flat: none;
+  --elevation-raised: var(--shadow-sm);
+  --elevation-floating: var(--shadow-md);
+  --elevation-overlay: var(--shadow-lg);
+
+  /* Radius — semantic shapes (PD-214) */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
+  --radius-pill: 9999px;
+
+  /* Blur intensity (PD-218) */
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 20px;
+  --blur-xl: 32px;
+
+  /* Soft border styles — translucent borders for glassmorphic surfaces (PD-218) */
+  --border-soft: 1px solid color-mix(in srgb, var(--color-card) 40%, white 60%);
+  --border-soft-subtle: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+
+  /* Spacing scale (PD-211) — xs … 3xl; use p-md, gap-lg, mt-xl, etc. */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-tight: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+}
+
+/* ── Dark-mode semantic overrides ─────────────────────────────────────────── */
+.dark {
+  --color-primary: #3dd4a0;
+  --color-secondary: #5ce0b8;
+  --color-accent: #26a882;
+  --color-background: #0a1f1a;
+  --color-card: #112e26;
+  --color-border: #1e3d33;
+  --color-foreground: #e8f5f0;
+  --color-foreground-secondary: #a8c5bb;
+  --color-muted-foreground: #7a9e92;
+  --color-success: #34d399;
+  --color-trust: #a5b4fc;
+
+  --color-warning: #fbbf24;
+  --color-warning-subtle: rgba(251, 191, 36, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.35);
+  --color-warning-foreground: #fde68a;
+
+  --color-error: #f87171;
+
+  --color-staging: #fb923c;
+  --color-staging-subtle: rgba(251, 146, 60, 0.15);
+  --color-staging-border: rgba(251, 146, 60, 0.4);
+  --color-staging-foreground: #fdba74;
+
+  --color-teal-pale: rgba(38, 168, 130, 0.12);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-primary-cta: 0 6px 24px color-mix(in srgb, var(--color-primary) 32%, transparent);
+
+  --elevation-flat: none;
+  --elevation-raised: var(--shadow-sm);
+  --elevation-floating: var(--shadow-md);
+  --elevation-overlay: var(--shadow-lg);
+}
+
+/* ── Base layer ──────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-page text-text-dark antialiased;
+    line-height: 1.6;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  *:focus-visible {
+    @apply outline-primary outline-2 outline-offset-2;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-text-dark;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+
+  section {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ── Glassmorphic utilities (blur/border/card tokens → PD-214/PD-218) ──── */
+@layer utilities {
+  .glass {
+    background: color-mix(in srgb, var(--color-card) 70%, transparent);
+    backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    border: var(--border-soft);
+  }
+
+  .dark .glass {
+    border-color: color-mix(in srgb, var(--color-border) 80%, transparent);
+  }
+
+  .glass-sm {
+    background: color-mix(in srgb, var(--color-card) 50%, transparent);
+    backdrop-filter: blur(var(--blur-sm));
+    -webkit-backdrop-filter: blur(var(--blur-sm));
+    border: 1px solid color-mix(in srgb, var(--color-card) 35%, white 65%);
+  }
+
+  .dark .glass-sm {
+    border-color: color-mix(in srgb, var(--color-border) 70%, transparent);
+  }
+
+  .glass-heavy {
+    background: color-mix(in srgb, var(--color-card) 85%, transparent);
+    backdrop-filter: blur(var(--blur-lg)) saturate(200%);
+    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(200%);
+    border: 1px solid color-mix(in srgb, var(--color-card) 50%, white 50%);
+  }
+
+  .dark .glass-heavy {
+    border-color: color-mix(in srgb, var(--color-border) 85%, transparent);
+  }
+
+  /* Elevation tiers (PD-217) — named depth levels for glassmorphic hierarchy */
+  .elevation-flat {
+    box-shadow: var(--elevation-flat);
+  }
+
+  .elevation-raised {
+    box-shadow: var(--elevation-raised);
+    border: var(--border-soft-subtle);
+  }
+
+  .elevation-floating {
+    box-shadow: var(--elevation-floating);
+    backdrop-filter: blur(var(--blur-sm));
+    -webkit-backdrop-filter: blur(var(--blur-sm));
+    border: var(--border-soft);
+  }
+
+  .elevation-overlay {
+    box-shadow: var(--elevation-overlay);
+    backdrop-filter: blur(var(--blur-lg));
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    border: var(--border-soft);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 15%, transparent);
+  }
+
+  .dark .glow-teal {
+    box-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  /* Hero / marketing radial accents — use accent token only */
+  .bg-radial-accent-soft {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 12%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
+  .bg-radial-accent-medium {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 15%, transparent) 0%,
+      transparent 70%
+    );
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── Skeleton shimmer (PD-253) ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@layer utilities {
+  .animate-shimmer {
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* Respect reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer {
+    animation: none;
+  }
+}
