@@ -1,4 +1,4 @@
-import { ListSkeleton, PageHeaderSkeleton } from "@/components/ui/skeletons";
+import { ListSkeleton, PageHeaderSkeleton } from "@/components/ui/Skeletons";
 
 export default function PrescriptionsLoading() {
   return (

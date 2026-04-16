@@ -21,18 +21,18 @@ export default function FeatureCard({
       variants={cardHover}
       initial="rest"
       whileHover="hover"
-      className="border-border bg-bg-white relative flex flex-col gap-4 overflow-hidden rounded-3xl border p-8 transition-shadow"
+      className="border-border bg-card relative flex flex-col gap-4 overflow-hidden rounded-3xl border p-8 transition-shadow"
     >
       <div className="flex items-start justify-between">
-        <div className="bg-teal-pale text-teal-dark flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+        <div className="bg-teal-pale text-secondary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
           <Icon size={22} />
         </div>
-        <div className="bg-bg-page absolute -top-4 -right-4 h-[72px] w-[72px] rounded-full opacity-80" />
+        <div className="bg-background absolute -top-4 -right-4 h-[72px] w-[72px] rounded-full opacity-80" />
       </div>
-      <h3 className="text-text-dark text-[17px] leading-snug font-bold">
+      <h3 className="text-foreground text-[17px] leading-snug font-bold">
         {title}
       </h3>
-      <p className="text-text-gray flex-1 text-sm leading-relaxed">
+      <p className="text-muted-foreground flex-1 text-sm leading-relaxed">
         {description}
       </p>
     </motion.div>

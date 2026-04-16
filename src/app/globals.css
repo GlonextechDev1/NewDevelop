@@ -43,16 +43,6 @@
   /* Teal tints (surfaces not covered by card/background) */
   --color-teal-pale: #e6f4f0;
 
-  /* Legacy names used across the app → point at semantic tokens */
-  --color-teal-mid: var(--color-primary);
-  --color-teal-dark: var(--color-secondary);
-  --color-teal-light: var(--color-accent);
-  --color-bg-page: var(--color-background);
-  --color-bg-white: var(--color-card);
-  --color-text-dark: var(--color-foreground);
-  --color-text-mid: var(--color-foreground-secondary);
-  --color-text-gray: var(--color-muted-foreground);
-
   --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-secondary) 8%, transparent);
   --shadow-md: 0 8px 32px color-mix(in srgb, var(--color-secondary) 12%, transparent);
   --shadow-lg: 0 16px 48px color-mix(in srgb, var(--color-secondary) 16%, transparent);
@@ -145,7 +135,7 @@
   }
 
   body {
-    @apply bg-bg-page text-text-dark antialiased;
+    @apply bg-background text-foreground antialiased;
     line-height: 1.6;
     transition:
       background-color 0.3s ease,
@@ -157,7 +147,7 @@
   }
 
   ::selection {
-    @apply bg-primary/20 text-text-dark;
+    @apply bg-primary/20 text-foreground;
   }
 
   button {

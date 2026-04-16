@@ -10,13 +10,13 @@ export default function TimelinePage() {
     >
       <div className="space-y-4">
         <SectionCard title="Filters">
-          <p className="text-sm text-text-mid">
+          <p className="text-sm text-foreground-secondary">
             Filter by family member, date range, event type, and provider.
           </p>
         </SectionCard>
 
         <SectionCard title="Event Feed">
-          <p className="text-sm text-text-mid">
+          <p className="text-sm text-foreground-secondary">
             Vertical timeline of medical events, uploads, and provider
             interactions.
           </p>

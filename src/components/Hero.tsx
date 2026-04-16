@@ -26,10 +26,10 @@ function VaultCard() {
             <ShieldCheck size={18} />
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-text-dark text-sm font-bold">
+            <span className="text-foreground text-sm font-bold">
               Vault Active
             </span>
-            <span className="text-text-gray text-[11px]">
+            <span className="text-muted-foreground text-[11px]">
               256-bit HIPAA Encryption
             </span>
           </div>
@@ -52,7 +52,7 @@ function VaultCard() {
           <div className="text-trust flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-trust/12">
             <TrendingUp size={14} />
           </div>
-          <span className="text-text-dark text-[13px] font-medium">
+          <span className="text-foreground text-[13px] font-medium">
             Blood Analysis - Q3
           </span>
         </div>
@@ -69,7 +69,7 @@ function VaultCard() {
           <div className="bg-secondary/10 text-secondary flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg">
             <ShieldCheck size={14} />
           </div>
-          <span className="text-text-dark text-[13px] font-medium">
+          <span className="text-foreground text-[13px] font-medium">
             Immunization Card
           </span>
         </div>
@@ -135,7 +135,7 @@ function VaultCard() {
 
 export default function Hero() {
   return (
-    <section className="bg-bg-page relative overflow-hidden px-6 pt-20 pb-24">
+    <section className="bg-background relative overflow-hidden px-6 pt-20 pb-24">
       <div className="bg-radial-accent-soft pointer-events-none absolute -top-30 -right-30 h-[480px] w-[480px] rounded-full" />
 
       <div className="mx-auto grid max-w-[1200px] items-center gap-16 md:grid-cols-2">
@@ -151,12 +151,12 @@ export default function Hero() {
             <span>Clinical Grade Security</span>
           </div>
 
-          <h1 className="text-text-dark text-[clamp(38px,5vw,58px)] leading-[1.15] font-extrabold tracking-tight">
+          <h1 className="text-foreground text-[clamp(38px,5vw,58px)] leading-[1.15] font-extrabold tracking-tight">
             Your health history.{" "}
             <span className="text-primary">In your hands.</span>
           </h1>
 
-          <p className="text-text-gray max-w-[440px] text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-[440px] text-base leading-relaxed">
             A digital sanctuary designed for families. Securely manage, share,
             and track clinical records with an impenetrable vault that feels
             like home.

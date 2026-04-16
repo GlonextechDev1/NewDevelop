@@ -61,14 +61,14 @@ export default function PageShell({
       className={`mx-auto w-full ${MAX_WIDTH_CLASS[maxWidth]}${className ? ` ${className}` : ""}`}
     >
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <nav className="mb-tight flex flex-wrap items-center gap-sm text-xs font-semibold uppercase tracking-wider text-text-gray">
+        <nav className="mb-tight flex flex-wrap items-center gap-sm text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {breadcrumbs.map((crumb, i) => (
             <span key={crumb.label} className="flex items-center gap-sm">
               {i > 0 && <span aria-hidden="true">&rsaquo;</span>}
               {crumb.href ? (
                 <a
                   href={crumb.href}
-                  className="transition-colors hover:text-teal-dark"
+                  className="transition-colors hover:text-secondary"
                 >
                   {crumb.label}
                 </a>
@@ -83,7 +83,7 @@ export default function PageShell({
       <div className="mb-2xl flex flex-col gap-md sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-tight">
-            <h1 className="text-xl font-bold text-text-dark sm:text-2xl">
+            <h1 className="text-xl font-bold text-foreground sm:text-2xl">
               {title}
             </h1>
             {badge && (
@@ -92,7 +92,7 @@ export default function PageShell({
               </Badge>
             )}
           </div>
-          <p className="mt-xs text-sm text-text-mid">{description}</p>
+          <p className="mt-xs text-sm text-foreground-secondary">{description}</p>
         </div>
 
         {actions && (
@@ -107,12 +107,12 @@ export default function PageShell({
           {plannedSections.map((section) => (
             <div
               key={section.title}
-              className="rounded-lg border border-dashed border-border bg-bg-white p-md"
+              className="rounded-lg border border-dashed border-border bg-card p-md"
             >
-              <p className="mb-xs text-xs font-bold uppercase tracking-wider text-text-gray">
+              <p className="mb-xs text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 {section.title}
               </p>
-              <p className="text-xs leading-relaxed text-text-mid">
+              <p className="text-xs leading-relaxed text-foreground-secondary">
                 {section.description}
               </p>
             </div>

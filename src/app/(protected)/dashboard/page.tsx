@@ -1,53 +1,24 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  AlertTriangle,
   ArrowRight,
   Clock,
   FileText,
-  Pill,
   PlusCircle,
   RefreshCw,
-  Share2,
-  Stethoscope,
-  Upload,
 } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
-
-function getGreeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
-
-const SUMMARY_CARDS = [
-  {
-    label: "Latest Visit",
-    icon: Stethoscope,
-    value: "General GP",
-    detail: "June 10, 2024",
-    badge: { text: "Follow Up Recommended", variant: "info" as const },
-  },
-  {
-    label: "Active Medications",
-    icon: Pill,
-    value: "3",
-    detail: "Lisinopril, Atorvastatin, Metformin",
-    badge: null,
-  },
-  {
-    label: "Allergies",
-    icon: AlertTriangle,
-    value: "Penicillin",
-    detail: "Severe reaction (Anaphylaxis)",
-    badge: { text: "Critical Alert", variant: "error" as const },
-  },
-];
+import DashboardHeader from "@/components/ui/DashboardHeader";
+import DashboardQuickActions from "@/components/ui/DashboardQuickActions";
+import DashboardSummaryCards from "@/components/ui/DashboardSummaryCards";
+import { ROUTES } from "@/config/routes";
+import { useCreateProfileFlow } from "@/hooks/use-create-profile-flow";
+import { fadeInUp, stagger } from "@/lib/motion";
 
 const TIMELINE_EVENTS = [
   {
@@ -55,18 +26,21 @@ const TIMELINE_EVENTS = [
     title: "Blood Work Results",
     subtitle: "Normal Range",
     color: "bg-primary",
+    dotRing: "ring-primary/20",
   },
   {
     date: "June 12, 2024",
     title: "Influenza Vaccine",
     subtitle: "Annual Dose",
-    color: "bg-border",
+    color: "bg-accent",
+    dotRing: "ring-accent/20",
   },
   {
     date: "June 10, 2024",
     title: "Cardiology Consultation",
     subtitle: "St. Mary's Clinic",
-    color: "bg-border",
+    color: "bg-secondary",
+    dotRing: "ring-secondary/20",
   },
 ];
 
@@ -110,113 +84,117 @@ const PENDING_REQUESTS = [
 ];
 
 export default function DashboardPage() {
+  const reduceMotion = useReducedMotion();
+
+  const { openCreateProfileFlow } = useCreateProfileFlow({
+    onTrigger: (event) => {
+      console.log("[CreateProfile] triggered from:", event.source);
+    },
+  });
+
   return (
     <div className="mx-auto w-full max-w-7xl">
-      {/* ── Greeting + Actions ──────────────────────────────────────────── */}
-      <div className="mb-xl flex flex-col gap-md sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold italic text-text-dark sm:text-3xl">
-            {getGreeting()}, Bruno
-          </h1>
-          <p className="mt-xs text-sm text-text-mid">
-            Your health ecosystem is secure and up to date.
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-sm">
-          <Button variant="ghost" size="sm" leftIcon={PlusCircle}>
-            Add Record
-          </Button>
-          <Button variant="ghost" size="sm" leftIcon={Upload}>
-            Upload Document
-          </Button>
-          <Button variant="primary" size="sm" leftIcon={Share2}>
-            Share Summary
-          </Button>
-        </div>
-      </div>
+      {/* ── Dashboard Header (PD-404) ────────────────────────────────── */}
+      <DashboardHeader />
 
-      {/* ── Summary Cards ───────────────────────────────────────────────── */}
-      <div className="mb-xl grid gap-md sm:grid-cols-3">
-        {SUMMARY_CARDS.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Card key={card.label}>
-              <CardContent className="flex flex-col gap-tight">
-                <div className="flex items-center gap-xs text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                  <Icon size={14} className="text-primary" />
-                  {card.label}
-                </div>
-                <p className="text-xl font-bold text-text-dark">{card.value}</p>
-                <p className="text-xs text-text-mid">{card.detail}</p>
-                {card.badge && (
-                  <Badge variant={card.badge.variant} className="mt-xs w-fit">
-                    {card.badge.text}
-                  </Badge>
-                )}
-              </CardContent>
-            </Card>
-          );
-        })}
-      </div>
+      {/* ── Quick Action Cards (PD-410) ──────────────────────────────── */}
+      <DashboardQuickActions
+        onAddMember={() => openCreateProfileFlow("dashboard")}
+      />
 
-      {/* ── Health Timeline ──────────────────────────────────────────────── */}
-      <div className="mb-xl">
-        <div className="mb-md flex items-center justify-between">
-          <h2 className="text-base font-bold text-text-dark">
+      {/* ── Summary Card Shells (PD-423) ─────────────────────────────── */}
+      <DashboardSummaryCards />
+
+      {/* ── Health Timeline ──────────────────────────────────────────── */}
+      <motion.div
+        className="mb-xl"
+        variants={stagger(80)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+      >
+        <motion.div variants={fadeInUp} className="mb-md flex items-center justify-between">
+          <h2 className="text-base font-bold text-foreground">
             Health Timeline
           </h2>
           <Link
-            href="/timeline"
-            className="flex items-center gap-xs text-xs font-medium text-primary hover:underline"
+            href={ROUTES.timeline}
+            className="group flex items-center gap-xs text-xs font-medium text-primary transition-colors hover:text-secondary"
           >
             View Full Journey
-            <ArrowRight size={12} />
+            <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </motion.div>
 
-        <div className="flex gap-md overflow-x-auto pb-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <motion.div
+          variants={fadeInUp}
+          className="flex gap-md overflow-x-auto pb-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {TIMELINE_EVENTS.map((event, i) => (
-            <div
+            <motion.div
               key={event.title}
-              className="relative flex min-w-[220px] flex-1 items-start gap-tight"
+              variants={fadeInUp}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="relative flex min-w-[220px] flex-1 cursor-default items-start gap-tight rounded-lg p-tight transition-colors hover:bg-teal-pale/30"
             >
               <div className="flex flex-col items-center pt-1">
-                <div
-                  className={`h-3 w-3 shrink-0 rounded-full ${event.color} ring-4 ring-bg-page`}
+                <motion.div
+                  className={`h-3.5 w-3.5 shrink-0 rounded-full ${event.color} ring-4 ${event.dotRing}`}
+                  initial={reduceMotion ? false : { scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15, delay: i * 0.1 }}
                 />
                 {i < TIMELINE_EVENTS.length - 1 && (
-                  <div className="mt-1 h-full w-px bg-border" />
+                  <motion.div
+                    className="mt-1 h-full w-px bg-border"
+                    initial={reduceMotion ? false : { scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.1 + 0.15 }}
+                    style={{ transformOrigin: "top" }}
+                  />
                 )}
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                   {event.date}
                 </p>
-                <p className="mt-xs text-sm font-semibold text-text-dark">
+                <p className="mt-xs text-sm font-semibold text-foreground">
                   {event.title}
                 </p>
                 <p className="text-xs text-primary">{event.subtitle}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* ── Bottom Grid: Recent Uploads + Pending Requests ───────────── */}
-      <div className="grid gap-md lg:grid-cols-[1fr_380px]">
+      <motion.div
+        className="grid gap-md lg:grid-cols-[1fr_380px]"
+        variants={stagger(100)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+      >
         {/* Recent Vault Uploads */}
-        <div>
+        <motion.div variants={fadeInUp}>
           <div className="mb-md flex items-center justify-between">
-            <h2 className="text-base font-bold text-text-dark">
+            <h2 className="text-base font-bold text-foreground">
               Recent Vault Uploads
             </h2>
-            <button
+            <motion.button
               type="button"
-              className="text-text-mid transition-colors hover:text-primary"
+              className="text-muted-foreground transition-colors hover:text-primary"
               aria-label="Refresh uploads"
+              whileHover={reduceMotion ? undefined : { rotate: 90 }}
+              whileTap={reduceMotion ? undefined : { rotate: 180 }}
+              transition={{ type: "spring", stiffness: 200, damping: 15 }}
             >
               <RefreshCw size={16} />
-            </button>
+            </motion.button>
           </div>
 
           <Card>
@@ -239,24 +217,30 @@ export default function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {RECENT_UPLOADS.map((doc) => (
-                    <tr
+                  {RECENT_UPLOADS.map((doc, i) => (
+                    <motion.tr
                       key={doc.name}
-                      className="border-b border-border/30 last:border-b-0"
+                      className="border-b border-border/30 transition-colors hover:bg-teal-pale/20 last:border-b-0"
+                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: i * 0.08 }}
                     >
-                      <td className="flex items-center gap-sm px-md py-tight">
-                        <FileText
-                          size={16}
-                          className="shrink-0 text-muted-foreground"
-                        />
-                        <span className="font-medium text-text-dark">
+                      <td className="flex min-w-0 items-center gap-sm px-md py-tight">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/8">
+                          <FileText
+                            size={14}
+                            className="text-primary"
+                          />
+                        </div>
+                        <span className="truncate font-medium text-foreground">
                           {doc.name}
                         </span>
                       </td>
-                      <td className="hidden px-md py-tight text-text-mid sm:table-cell">
+                      <td className="hidden px-md py-tight text-foreground-secondary sm:table-cell">
                         {doc.type}
                       </td>
-                      <td className="hidden px-md py-tight text-text-mid sm:table-cell">
+                      <td className="hidden px-md py-tight text-foreground-secondary sm:table-cell">
                         {doc.date}
                       </td>
                       <td className="px-md py-tight text-right">
@@ -264,67 +248,83 @@ export default function DashboardPage() {
                           {doc.status}
                         </Badge>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </Card>
-        </div>
+        </motion.div>
 
         {/* Pending Requests */}
-        <div>
-          <h2 className="mb-md text-base font-bold text-text-dark">
+        <motion.div variants={fadeInUp}>
+          <h2 className="mb-md text-base font-bold text-foreground">
             Pending Requests
           </h2>
 
           <div className="flex flex-col gap-md">
-            {PENDING_REQUESTS.map((req) => (
-              <Card key={req.provider}>
-                <CardContent className="flex flex-col gap-tight">
-                  <div className="flex items-start justify-between gap-sm">
-                    <div>
-                      <p className="text-sm font-semibold text-text-dark">
-                        {req.provider}
-                      </p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        {req.type}
-                      </p>
-                    </div>
-                    <Clock
-                      size={16}
-                      className="shrink-0 text-muted-foreground"
-                    />
-                  </div>
-
-                  {req.progress != null ? (
-                    <>
-                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        <span>Progress</span>
-                        <span>{req.progress}%</span>
+            {PENDING_REQUESTS.map((req, i) => (
+              <motion.div
+                key={req.provider}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.1 }}
+              >
+                <Card className="transition-shadow hover:shadow-md">
+                  <CardContent className="flex flex-col gap-tight">
+                    <div className="flex items-start justify-between gap-sm">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {req.provider}
+                        </p>
+                        <p className="truncate text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          {req.type}
+                        </p>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-border/60">
-                        <div
-                          className="h-full rounded-full bg-primary transition-all"
-                          style={{ width: `${req.progress}%` }}
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-warning/10">
+                        <Clock
+                          size={14}
+                          className="text-warning"
                         />
                       </div>
-                      {req.note && (
-                        <p className="text-[11px] leading-relaxed text-text-mid">
-                          {req.note}
-                        </p>
-                      )}
-                    </>
-                  ) : (
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        Status
-                      </span>
-                      <Badge variant="info">{req.status}</Badge>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+
+                    {req.progress != null ? (
+                      <>
+                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          <span>Progress</span>
+                          <span className="text-primary">{req.progress}%</span>
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-border/40">
+                          <motion.div
+                            className="h-full rounded-full"
+                            style={{
+                              background: "linear-gradient(90deg, var(--color-primary), var(--color-accent))",
+                            }}
+                            initial={reduceMotion ? { width: `${req.progress}%` } : { width: "0%" }}
+                            whileInView={{ width: `${req.progress}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+                          />
+                        </div>
+                        {req.note && (
+                          <p className="text-[11px] leading-relaxed text-foreground-secondary">
+                            {req.note}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Status
+                        </span>
+                        <Badge variant="info">{req.status}</Badge>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
 
             <Button
@@ -335,8 +335,8 @@ export default function DashboardPage() {
               New Request
             </Button>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

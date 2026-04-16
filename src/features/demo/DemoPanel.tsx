@@ -20,18 +20,18 @@ export default function DemoPanel() {
 
   return (
     <section
-      className="border-border bg-bg-page border-t px-6 pt-7 pb-10"
+      className="border-border bg-background border-t px-6 pt-7 pb-10"
       aria-label="Modular structure validation"
     >
       <div className="mx-auto max-w-[1200px] text-center">
-        <p className="text-text-gray mb-2 text-[11px] font-semibold tracking-[0.1em] uppercase">
+        <p className="text-muted-foreground mb-2 text-[11px] font-semibold tracking-[0.1em] uppercase">
           PD-50 &middot; Feature module
         </p>
-        <p className="text-teal-dark mb-1.5 text-[15px] font-semibold">
+        <p className="text-secondary mb-1.5 text-[15px] font-semibold">
           Demo feature loaded from features/demo
         </p>
         <p
-          className="text-text-mid text-[13px]"
+          className="text-foreground-secondary text-[13px]"
           data-testid="demo-module-status"
         >
           Service stub: {status}

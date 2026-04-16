@@ -47,7 +47,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
   if (isLoading) {
     return (
       <div
-        className="flex h-screen items-center justify-center bg-bg-page"
+        className="flex h-screen items-center justify-center bg-background"
         aria-busy="true"
         aria-label="Loading"
       />
@@ -57,7 +57,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
   if (!user) {
     return (
       <div
-        className="flex h-screen items-center justify-center bg-bg-page"
+        className="flex h-screen items-center justify-center bg-background"
         aria-busy="true"
         aria-label="Redirecting to sign in"
       />
@@ -68,7 +68,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
     <OverlayProvider>
       <div className="flex h-screen overflow-hidden">
         {/* ── Desktop sidebar ───────────────────────────────────────────── */}
-        <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-bg-white p-md md:flex">
+        <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card p-md md:flex">
           <ProtectedSidebar />
         </aside>
 
@@ -94,7 +94,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
 
           <aside
             className={cn(
-              "absolute inset-y-0 left-0 flex w-72 flex-col bg-bg-white p-md shadow-lg transition-transform duration-300 ease-in-out",
+              "absolute inset-y-0 left-0 flex w-72 flex-col bg-card p-md shadow-lg transition-transform duration-300 ease-in-out",
               drawerOpen ? "translate-x-0" : "-translate-x-full",
             )}
             role="dialog"
@@ -109,7 +109,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
         <div className="flex min-w-0 flex-1 flex-col">
           <ProtectedTopNav onMenuClick={openDrawer} />
           <ProtectedFamilyNav />
-          <main className="relative flex-1 overflow-y-auto bg-bg-page p-md sm:p-lg">
+          <main className="relative flex-1 overflow-y-auto bg-background p-md pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-lg sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <NavigationProgress />
             {children}
           </main>

@@ -473,7 +473,7 @@ import SectionCard from "@/components/ui/SectionCard";
 <SectionCard
   title="Pending Invitations"
   headerActions={<span className="text-xs text-text-mid">3 pending</span>}
-  footer={<p className="text-xs text-text-gray">Invitations expire after 14 days.</p>}
+  footer={<p className="text-xs text-muted-foreground">Invitations expire after 14 days.</p>}
 >
   <p className="text-sm text-text-mid">Invitation list here.</p>
 </SectionCard>

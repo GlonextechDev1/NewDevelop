@@ -30,7 +30,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section className="bg-bg-white px-6 py-24">
+    <section className="bg-card px-6 py-24">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-14">
         <motion.div
           variants={fadeInUp}
@@ -39,10 +39,10 @@ export default function Features() {
           viewport={{ once: true }}
           className="flex max-w-[580px] flex-col gap-4 text-center"
         >
-          <h2 className="text-text-dark text-[clamp(28px,4vw,40px)] leading-tight font-extrabold tracking-tight">
+          <h2 className="text-foreground text-[clamp(28px,4vw,40px)] leading-tight font-extrabold tracking-tight">
             Built for the Clinical Sanctuary
           </h2>
-          <p className="text-text-gray text-base leading-relaxed">
+          <p className="text-muted-foreground text-base leading-relaxed">
             Beyond storage—P-P NEXUS creates an ecosystem of trust between you,
             your family, and your providers.
           </p>

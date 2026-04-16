@@ -26,22 +26,13 @@ import logo from "@/assets/logo.svg";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { ROUTES } from "@/config/routes";
 import { getProtectedPageTitle } from "@/lib/page-title";
-import { cn } from "@/lib/utils";
+import { cn, getInitials } from "@/lib/utils";
 import { useAuth } from "@/providers/AuthProvider";
 
 /* ── Shared ────────────────────────────────────────────────────────────── */
 
 const iconBtn =
-  "relative inline-flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-foreground-secondary transition-colors hover:bg-white/40 hover:text-secondary";
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  const first = parts[0] ?? "";
-  if (parts.length === 1) return first.slice(0, 2).toUpperCase();
-  const last = parts[parts.length - 1] ?? "";
-  return `${first[0] ?? ""}${last[0] ?? ""}`.toUpperCase();
-}
+  "relative inline-flex h-10 w-10 shrink-0 touch-manipulation items-center justify-center rounded-lg text-foreground-secondary transition-colors hover:bg-white/40 hover:text-secondary";
 
 /* ── Mobile search overlay ─────────────────────────────────────────────── */
 
@@ -341,28 +332,37 @@ export default function ProtectedTopNav({ onMenuClick }: ProtectedTopNavProps) {
           type="button"
           aria-label="Notifications, unread items available"
           className={iconBtn}
-          whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-          transition={{ type: "spring", stiffness: 400, damping: 22 }}
+          whileHover={reduceMotion ? undefined : { scale: 1.08 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
         >
           <Bell className="size-[18px]" strokeWidth={2} aria-hidden />
-          <span
-            className="absolute right-1.5 top-1.5 size-2 rounded-full bg-error ring-2 ring-white/80"
-            aria-hidden
-          />
+          <span className="absolute right-1.5 top-1.5 flex size-2" aria-hidden>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-error opacity-60" />
+            <span className="relative inline-flex size-2 rounded-full bg-error ring-2 ring-white/80" />
+          </span>
         </motion.button>
 
         {/* Ellipsis menu */}
         <TopNavOverflowMenu />
 
-        {/* Avatar with initials */}
+        {/* Avatar with initials + gradient ring */}
         <Link
           href={ROUTES.settings}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white shadow-sm transition-shadow hover:shadow-md"
+          className="group relative shrink-0 rounded-full outline-offset-2"
           aria-label={`Account — ${displayName}`}
           title={displayName}
         >
-          {initials}
+          <span
+            className="absolute -inset-[2px] rounded-full opacity-70 transition-opacity group-hover:opacity-100"
+            style={{
+              background: "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
+            }}
+            aria-hidden="true"
+          />
+          <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white shadow-sm transition-transform group-hover:scale-105">
+            {initials}
+          </span>
         </Link>
       </div>
     </header>

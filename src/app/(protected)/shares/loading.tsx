@@ -1,7 +1,7 @@
 import {
   PageHeaderSkeleton,
   TableRowSkeleton,
-} from "@/components/ui/skeletons";
+} from "@/components/ui/Skeletons";
 
 export default function SharesLoading() {
   return (

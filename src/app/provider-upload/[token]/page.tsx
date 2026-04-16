@@ -10,7 +10,7 @@ export default async function ProviderUploadPage({
   const { token } = await params;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg-page px-4 py-8 sm:py-12">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8 sm:py-12">
       <div className="w-full max-w-lg">
         <PageShell
           title="Provider Upload"

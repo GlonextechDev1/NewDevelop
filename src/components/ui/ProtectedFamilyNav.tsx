@@ -84,7 +84,7 @@ function NavGroupDropdown({
               reduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.97 }
             }
             transition={{ duration: reduceMotion ? 0 : 0.15, ease: "easeOut" }}
-            className="absolute left-0 top-[calc(100%+4px)] z-[60] max-w-[min(240px,calc(100vw-1rem))] min-w-[200px] rounded-lg border border-border bg-card py-xs shadow-lg"
+            className="absolute left-0 top-[calc(100%+4px)] z-[60] w-[min(240px,calc(100vw-2rem))] rounded-lg border border-border bg-card py-xs shadow-lg"
           >
             {visibleItems.map(({ label, href, icon: Icon, badge }) => {
               const itemActive =
@@ -178,7 +178,7 @@ function OverflowMenu({
               reduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.97 }
             }
             transition={{ duration: reduceMotion ? 0 : 0.15, ease: "easeOut" }}
-            className="absolute right-0 top-[calc(100%+4px)] z-[60] max-w-[min(260px,calc(100vw-1rem))] min-w-[220px] rounded-lg border border-border bg-card py-xs shadow-lg"
+            className="absolute right-0 top-[calc(100%+4px)] z-[60] w-[min(260px,calc(100vw-2rem))] rounded-lg border border-border bg-card py-xs shadow-lg"
           >
             {groups.map((group) => {
               const visibleItems = group.items.filter((i) => !i.hidden);

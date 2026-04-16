@@ -21,7 +21,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-17 max-w-[1200px] items-center justify-between gap-8 px-6">
         <div className="flex shrink-0 items-center gap-2.5">
           <Image src={logo} alt="P-P NEXUS" width={32} height={32} priority />
-          <span className="text-teal-dark text-[17px] font-extrabold tracking-wider transition-opacity hover:opacity-80">
+          <span className="text-secondary text-[17px] font-extrabold tracking-wider transition-opacity hover:opacity-80">
             P-P NEXUS
           </span>
           <EnvironmentBadge />
@@ -30,7 +30,7 @@ export default function Navbar() {
         <ul className="hidden flex-1 items-center justify-center gap-2 md:flex">
           {NAV_LINKS.map((link) => (
             <li key={link}>
-              <button className="text-text-mid hover:bg-teal-pale hover:text-teal-dark rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors">
+              <button className="text-foreground-secondary hover:bg-teal-pale hover:text-secondary rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors">
                 {link}
               </button>
             </li>
@@ -40,7 +40,7 @@ export default function Navbar() {
         <div className="hidden shrink-0 items-center gap-4 md:flex">
           <Link
             href={ROUTES.login}
-            className="text-text-mid hover:text-teal-dark text-sm font-medium transition-colors"
+            className="text-foreground-secondary hover:text-secondary text-sm font-medium transition-colors"
           >
             Login
           </Link>
@@ -65,11 +65,11 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="border-border bg-bg-white absolute top-17 right-0 left-0 flex flex-col gap-1 border-b px-6 py-4 shadow-md md:hidden"
+            className="border-border bg-card absolute top-17 right-0 left-0 flex flex-col gap-1 border-b px-6 py-4 shadow-md md:hidden"
           >
             {NAV_LINKS.map((link) => (
               <li key={link}>
-                <button className="text-text-mid hover:bg-teal-pale hover:text-teal-dark w-full rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors">
+                <button className="text-foreground-secondary hover:bg-teal-pale hover:text-secondary w-full rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors">
                   {link}
                 </button>
               </li>

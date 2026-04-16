@@ -1,4 +1,4 @@
-import { CardSkeleton, PageHeaderSkeleton } from "@/components/ui/skeletons";
+import { CardSkeleton, PageHeaderSkeleton } from "@/components/ui/Skeletons";
 
 export default function HelpLoading() {
   return (

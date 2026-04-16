@@ -92,7 +92,7 @@ export default function EmptyState({
       {Icon && (
         <div
           className={cn(
-            "flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-pale text-teal-dark",
+            "flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-pale text-secondary",
             illustration ? "mb-4" : "mb-5",
           )}
         >
@@ -100,9 +100,9 @@ export default function EmptyState({
         </div>
       )}
 
-      <h3 className="text-lg font-bold text-text-dark">{title}</h3>
+      <h3 className="text-lg font-bold text-foreground">{title}</h3>
 
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-mid">
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-foreground-secondary">
         {message}
       </p>
 

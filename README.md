@@ -65,7 +65,7 @@ All colors live in **one file**: `src/app/globals.css` inside the `@theme` block
 | `border` | Borders, dividers | `border-border` |
 | `foreground` | Primary body text | `text-foreground` (aliased as `text-text-dark`) |
 | `foreground-secondary` | Secondary body text | `text-foreground-secondary` (aliased as `text-text-mid`) |
-| `muted-foreground` | Captions, placeholders | `text-muted-foreground` (aliased as `text-text-gray`) |
+| `muted-foreground` | Captions, placeholders | `text-muted-foreground` |
 | `success` | Positive states | `text-success`, `bg-success` |
 | `warning` / `-subtle` / `-border` / `-foreground` | Caution badges, banners | `bg-warning-subtle text-warning-foreground border-warning-border` |
 | `error` | Validation, destructive | `border-error`, `text-error` |
@@ -84,7 +84,7 @@ All colors live in **one file**: `src/app/globals.css` inside the `@theme` block
 
 ### Legacy aliases
 
-Older classes (`bg-teal-dark`, `text-text-gray`, `bg-bg-white`, etc.) still work — they point to semantic tokens via `var()`. **Prefer semantic names** in new code; legacy aliases exist only for backward compatibility and will be deprecated.
+Older classes (`bg-teal-dark`, `text-text-mid`, `bg-bg-white`, etc.) still work — they point to semantic tokens via `var()`. **Prefer semantic names** in new code; legacy aliases exist only for backward compatibility and will be deprecated.
 
 ### Rules
 
@@ -134,6 +134,72 @@ These components are aligned to the scale first: **`app/(protected)/layout.tsx`*
 - **Adding a new page**: Add the route to `ROUTES`, add a `NavItem` to the appropriate `NavGroup` in `NAVIGATION` — the nav and sub-menus update automatically.
 - **Extending (future)**: The story notes recency-based swapping, family grouping, and context-aware shifts. Replace the static `NAVIGATION` slice with a dynamic source; the component consumes whatever groups it receives.
 - **Styling**: Glassmorphic bar consistent with the top app bar. Framer Motion on sub-menu open/close. `touch-manipulation` on all targets, safe-area insets, capped dropdown widths.
+
+### Dashboard header (`DashboardHeader`) — PD-404
+
+- **Component**: `src/components/ui/DashboardHeader.tsx` (client), consumed by `/dashboard` page.
+- **Data source**: User name and email from `useAuth()` — greeting adapts dynamically.
+
+#### Sections
+
+| Section | Content | Breakpoints |
+|---------|---------|-------------|
+| **Welcome row** | Time-of-day greeting + user first name (from AuthProvider), avatar with initials, subtitle copy | Stacks vertically on mobile; side-by-side on `sm+` |
+| **Quick Action Buttons** | Upload Document, New Request, Share Summary — config-driven links using `<Button>` variants (`secondary`, `outline`, `primary`) | Wrap on mobile; inline row on `sm+` |
+| **Summary Status Cards** | 3 cards: Latest Visit (with follow-up badge), Active Meds (count + list), Allergies (with critical badge) | 1 col mobile → 2 col `sm` → 3 col `lg` |
+
+#### Animation
+
+- Staggered Framer Motion entrance using `stagger(70)` + `fadeInUp` from `@/lib/motion`.
+- Summary cards have a subtle `whileHover` lift (`y: -3`); respects `prefers-reduced-motion`.
+
+#### Responsiveness (PD-409)
+
+- Safe-area insets via `env(safe-area-inset-left/right)`.
+- `touch-manipulation` on avatar, quick action buttons, and summary cards.
+- `truncate` on greeting and subtitle; `line-clamp-2` on card detail text.
+- `min-w-0` on flex containers to prevent overflow with long names.
+
+#### Extending
+
+- **Real data**: Replace the static `SUMMARY_CARDS` array with API-driven data; the component renders whatever cards it receives.
+- **Adding quick actions**: Add an entry to the `QUICK_ACTIONS` array — the layout adapts automatically.
+- **Profile context**: When richer user data is available (role, last login, plan), extend the subtitle area.
+
+### Dashboard Quick Action Cards (`DashboardQuickActions`) — PD-410
+
+- **Component**: `src/components/ui/DashboardQuickActions.tsx` (client), consumed by `/dashboard` page below `DashboardHeader`.
+- **Data source**: Static `QUICK_ACTION_CARDS` config array — each entry has `title`, `description`, `icon`, `href`, `iconBg`, `iconColor`.
+
+#### Cards
+
+| Card | Icon | Route | Icon color |
+|------|------|-------|------------|
+| Upload Record | `Upload` | `/uploads` | Primary (teal) |
+| Add Family Member | `UserPlus` | `/family-vault` | Trust (violet) |
+| Request Records | `Send` | `/requests` | Accent (green) |
+| Share Records | `Share2` | `/shares` | Secondary (dark teal) |
+| View Timeline | `Clock` | `/timeline` | Warning (amber) |
+
+#### Layout
+
+- Each card is an `<a>` (via Next.js `<Link>`) wrapping a glassmorphic `Card` with icon, title, description, and a hover/focus-reveal "Go →" CTA.
+- Responsive grid: `1 col` (< 400px) → `2 col` (400px+) → `3 col` (`sm`) → `5 col` (`lg`)
+- Staggered Framer Motion entrance (`stagger(60)` + `fadeInUp`); hover lift (`y: -4`).
+
+#### Accessibility (PD-421)
+
+- `role="list"` / `role="listitem"` on grid and cards for screen readers.
+- Descriptive `aria-label` on each link: title + description combined.
+- `focus-visible:outline-primary` on links; "Go →" CTA appears on `group-focus-visible` (keyboard), not just hover.
+- `aria-hidden="true"` on decorative icons and CTA text.
+- `touch-manipulation` on all card wrappers for mobile tap responsiveness.
+
+#### Extending
+
+- **Adding a card**: Push a new entry to `QUICK_ACTION_CARDS` — the grid adapts automatically.
+- **Real data**: Replace static config with API-driven actions (e.g. user-specific shortcuts).
+- **Linking to modals**: Change `href` to an `onClick` handler when actions open modals instead of navigating.
 
 ### Rules
 
@@ -978,6 +1044,152 @@ try {
 2. Keep the Zod response schemas — `.parse()` the API response for runtime safety.
 3. Throw `AuthServiceError` for non-200 responses so the UI error handling stays unchanged.
 4. Remove `sleep()` calls — real latency replaces the simulated delay.
+
+---
+
+## Coding Conventions & Guidelines (PD-432)
+
+Established during the Week 1 refactoring pass. All contributors must follow these to keep the codebase scalable into Week 2+.
+
+### File & Component Naming
+
+| Type | Convention | Example |
+|------|-----------|---------|
+| Component files | **PascalCase** | `DashboardHeader.tsx`, `Skeletons.tsx` |
+| Utility / hook files | **camelCase** or **kebab-case** | `utils.ts`, `page-title.ts` |
+| Config files | **camelCase** | `routes.ts`, `navigation.ts` |
+| Route pages | `page.tsx` (Next.js convention) | `src/app/(protected)/dashboard/page.tsx` |
+| Loading states | `loading.tsx` (Next.js convention) | `src/app/(protected)/dashboard/loading.tsx` |
+
+### Import Rules
+
+Enforced by ESLint (`simple-import-sort/imports`, `@typescript-eslint/no-unused-vars`):
+
+1. **Sorting** — Imports are auto-sorted: external packages → internal `@/` paths → relative paths
+2. **Type imports** — Use inline type imports: `import { type LucideIcon } from "lucide-react"`
+3. **No unused imports** — Any unused import is a lint error
+4. **No duplicate imports** — Importing from the same module twice is an error
+
+### CSS / Styling Tokens
+
+Use **semantic token classes only** — legacy aliases have been removed.
+
+| Use this | NOT this (removed) |
+|----------|-------------------|
+| `text-foreground` | ~~`text-text-dark`~~ |
+| `text-foreground-secondary` | ~~`text-text-mid`~~ |
+| `text-muted-foreground` | ~~`text-text-gray`~~ |
+| `bg-background` | ~~`bg-bg-page`~~ |
+| `bg-card` | ~~`bg-bg-white`~~ |
+| `text-primary` | ~~`text-teal-mid`~~ |
+| `text-secondary` | ~~`text-teal-dark`~~ |
+| `text-accent` | ~~`text-teal-light`~~ |
+
+Custom spacing utilities: `p-xs`, `p-sm`, `p-tight`, `p-md`, `p-lg`, `p-xl`, `p-2xl`, `p-3xl`.
+
+### Route Management
+
+1. **Define all routes** in `src/config/routes.ts` as `ROUTES` constants
+2. **Never hardcode** route strings — always reference `ROUTES.dashboard`, `ROUTES.uploads`, etc.
+3. Dynamic routes use function form: `ROUTES.familyVaultProfile(id)`
+4. Navigation config in `src/config/navigation.ts` references `ROUTES` exclusively
+5. Page title resolution in `src/lib/page-title.ts` covers all protected + dynamic routes
+
+### Shared Utilities
+
+Common helpers live in `src/lib/utils.ts` to prevent duplication:
+
+- `cn()` — Tailwind class merging
+- `getInitials(name)` — Extract two-letter initials from a full name
+- `getFirstName(fullName)` — Extract first word from a name
+- `getGreeting()` — Time-of-day greeting string
+
+### Responsiveness Checklist
+
+When building new components:
+
+- [ ] Add `min-w-0` on flex children that contain text
+- [ ] Use `truncate` or `line-clamp-N` on long text
+- [ ] Icon buttons minimum `h-10 w-10` (40px) for touch targets
+- [ ] Use `safe-area-inset-*` padding on edge-to-edge layouts
+- [ ] Test dropdown menus don't exceed viewport width (use `w-[min(Xpx,calc(100vw-2rem))]`)
+- [ ] Horizontal scroll containers: `overflow-x-auto` + hide scrollbar utilities
+
+### Animation Patterns
+
+Uses Framer Motion with accessibility support:
+
+```tsx
+const reduceMotion = useReducedMotion();
+
+<motion.div
+  variants={fadeInUp}
+  whileHover={reduceMotion ? undefined : { y: -4 }}
+/>
+```
+
+- Entrance animations: `stagger(N)` + `fadeInUp` from `@/lib/motion`
+- Scroll-triggered: `whileInView` with `viewport={{ once: true }}`
+- Spring physics for hover: `type: "spring", stiffness: 300, damping: 20`
+- Always gate animations on `reduceMotion` for accessibility
+
+---
+
+## Dashboard Summary Card Shells (`DashboardSummaryCards`) — PD-423
+
+Compact KPI cards providing at-a-glance metrics. Positioned between Quick Actions and the Health Timeline on the dashboard.
+
+### Cards
+
+| Card | Placeholder Value | Links To | Accent |
+|------|------------------|----------|--------|
+| Active Profiles | 4 | `/family-vault` | trust (indigo) |
+| Pending Requests | 2 | `/requests` | warning (amber) |
+| Recent Uploads | 12 | `/uploads` | primary (teal) |
+| Medication Reminders | 3 | `/prescriptions` | accent (green) |
+| Linked Providers | 5 | `/providers` | secondary (dark teal) |
+
+### Data Source
+
+All placeholder data lives in the `SUMMARY_CARD_SHELLS` array inside `src/components/ui/DashboardSummaryCards.tsx`. Each card follows the `SummaryCardShell` interface:
+
+```typescript
+interface SummaryCardShell {
+  id: string;          // unique key (e.g. "active-profiles")
+  title: string;       // card heading
+  value: string;       // large metric display
+  detail: string;      // supporting text
+  icon: LucideIcon;    // icon component
+  href: string;        // navigation target (from ROUTES)
+  iconBg: string;      // Tailwind bg class for icon badge
+  iconColor: string;   // Tailwind text class for icon
+  hoverBorder: string; // border color on hover
+  badge?: { text: string; variant: string };  // optional status badge
+  trend?: { direction: string; label: string }; // optional trend label
+}
+```
+
+### Replacing with Real Data
+
+1. Fetch metrics from your API (e.g. via TanStack Query)
+2. Map API response to `SummaryCardShell[]`
+3. Either replace the static constant or pass data as a prop (change `export default function DashboardSummaryCards({ cards }: { cards: SummaryCardShell[] })`)
+
+### Responsive Layout
+
+- **< 400px**: 1 column
+- **400px+**: 2 columns
+- **640px+ (sm)**: 3 columns
+- **1024px+ (lg)**: 5 columns (all cards in one row)
+
+### Accessibility
+
+- `role="list"` container, `role="listitem"` per card
+- Descriptive `aria-label` on each link: `"{title}: {value} — {detail}"`
+- Decorative icons: `aria-hidden="true"`
+- Arrow indicator visible on keyboard focus (`group-focus-visible`)
+- `touch-manipulation` for mobile interaction
+- `safe-area-inset-*` edge padding
 
 ---
 
