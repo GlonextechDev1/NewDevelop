@@ -188,12 +188,6 @@ function TopNavOverflowMenu() {
               <LogOut className="size-4 shrink-0 opacity-70" aria-hidden />
               Log out
             </button>
-            <div
-              className="px-tight py-xs text-[11px] leading-snug text-muted-foreground"
-              role="note"
-            >
-              More actions coming soon.
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -274,7 +268,7 @@ export default function ProtectedTopNav({ onMenuClick }: ProtectedTopNavProps) {
           <button
             type="button"
             aria-label="Open navigation menu"
-            className={cn(iconBtn, "md:hidden")}
+            className={cn(iconBtn, "lg:hidden")}
             onClick={onMenuClick}
           >
             <Menu className="size-5" strokeWidth={2} />
@@ -294,7 +288,7 @@ export default function ProtectedTopNav({ onMenuClick }: ProtectedTopNavProps) {
             className="shrink-0"
             priority
           />
-          <span className="truncate text-sm font-extrabold tracking-wider text-secondary md:hidden">
+          <span className="truncate text-sm font-extrabold tracking-wider text-secondary lg:hidden">
             P-P NEXUS
           </span>
         </Link>
@@ -321,7 +315,7 @@ export default function ProtectedTopNav({ onMenuClick }: ProtectedTopNavProps) {
         <button
           type="button"
           aria-label="Open search"
-          className={cn(iconBtn, "md:hidden")}
+          className={cn(iconBtn, "lg:hidden")}
           onClick={() => setMobileSearchOpen(true)}
         >
           <Search className="size-[18px]" strokeWidth={2} />

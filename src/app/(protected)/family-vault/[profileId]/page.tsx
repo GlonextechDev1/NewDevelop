@@ -1,41 +1,40 @@
-import PageShell from "@/components/ui/PageShell";
+import { notFound } from "next/navigation";
+
+import ContactAndAddressCards from "@/components/profile-detail/overview/ContactAndAddressCards";
+import DemographicDataCard from "@/components/profile-detail/overview/DemographicDataCard";
+import IdentityHeroCard from "@/components/profile-detail/overview/IdentityHeroCard";
+import OverviewQuickActions from "@/components/profile-detail/overview/OverviewQuickActions";
+import OverviewStatsRow from "@/components/profile-detail/overview/OverviewStatsRow";
+import { getProfileByIdCached } from "@/lib/api/profile";
+import { toDetailProfile } from "@/lib/mappers/profile";
 
 interface ProfilePageProps {
   params: Promise<{ profileId: string }>;
 }
 
-export default async function FamilyVaultProfilePage({
+/**
+ * Profile **Overview** — recreates the design mock 1:1: identity hero
+ * with system-integrity ring, 5-stat strip, quick actions, demographic
+ * data, and contact + registered-address cards. The right rail (guardian
+ * tier, recent activity, access, suggested steps) lives in the layout.
+ */
+export default async function FamilyVaultProfileOverviewPage({
   params,
 }: ProfilePageProps) {
   const { profileId } = await params;
+  const dto = await getProfileByIdCached(profileId);
+  if (!dto) {
+    notFound();
+  }
+  const profile = toDetailProfile(dto);
 
   return (
-    <PageShell
-      title="Member Profile"
-      description={`Viewing health profile ${profileId}`}
-      badge="Placeholder"
-      breadcrumbs={[
-        { label: "Family Vault", href: "/family-vault" },
-        { label: "Profile" },
-      ]}
-      plannedSections={[
-        {
-          title: "Personal Information",
-          description: "Name, date of birth, blood type, allergies, and emergency contacts.",
-        },
-        {
-          title: "Medical Records",
-          description: "Uploaded clinical documents sorted by date and category.",
-        },
-        {
-          title: "Health Timeline",
-          description: "Chronological view of this member's medical events.",
-        },
-        {
-          title: "Shared Access",
-          description: "Providers and family members with access to this profile.",
-        },
-      ]}
-    />
+    <div className="flex flex-col gap-md">
+      <IdentityHeroCard profile={profile} />
+      <OverviewStatsRow profile={profile} />
+      <OverviewQuickActions />
+      <DemographicDataCard profile={profile} />
+      <ContactAndAddressCards />
+    </div>
   );
 }

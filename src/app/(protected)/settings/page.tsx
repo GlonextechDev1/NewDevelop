@@ -4,6 +4,7 @@ import SectionCard from "@/components/ui/SectionCard";
 export default function SettingsPage() {
   return (
     <PageShell
+      kicker="Workspace"
       title="Settings"
       description="Account preferences, security, and notification settings."
       badge="Placeholder"

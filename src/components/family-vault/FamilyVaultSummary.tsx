@@ -9,7 +9,12 @@ import {
   Users,
 } from "lucide-react";
 
+import {
+  familyVaultMetricGridClass,
+  FamilyVaultSectionHeader,
+} from "@/components/family-vault/FamilyVaultLayout";
 import { SummaryCard, type SummaryMetric } from "@/components/ui/SummaryCard";
+import familyVaultHeroImage from "@/assets/images4.jpeg";
 import { fadeInUp, stagger } from "@/lib/motion";
 
 /* ── Placeholder metrics (swap with API data later) ──────────────────────── */
@@ -21,6 +26,7 @@ const FAMILY_METRICS: SummaryMetric[] = [
     value: 4,
     detail: "You + 3 family members",
     icon: Users,
+    iconImage: familyVaultHeroImage,
     iconBg: "bg-trust/10",
     iconColor: "text-trust",
     accentBorder: "group-hover:border-trust/30",
@@ -91,19 +97,17 @@ export default function FamilyVaultSummary({
       viewport={{ once: true, margin: "-40px" }}
       className="mb-xl"
     >
-      <motion.div variants={fadeInUp} className="mb-md">
-        <h2 className="text-base font-bold text-foreground">
-          Family Overview
-        </h2>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          A snapshot of your family&apos;s health ecosystem.
-        </p>
+      <motion.div variants={fadeInUp}>
+        <FamilyVaultSectionHeader
+          title="Family Overview"
+          description="A snapshot of your family's health ecosystem."
+        />
       </motion.div>
 
       <motion.div
         variants={fadeInUp}
         role="list"
-        className="grid gap-md grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+        className={familyVaultMetricGridClass}
       >
         {metrics.map((metric) => (
           <div key={metric.id} role="listitem">

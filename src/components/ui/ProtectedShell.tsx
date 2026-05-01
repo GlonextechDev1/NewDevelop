@@ -68,14 +68,14 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
     <OverlayProvider>
       <div className="flex h-screen overflow-hidden">
         {/* ── Desktop sidebar ───────────────────────────────────────────── */}
-        <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card p-md md:flex">
+        <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card p-md lg:flex">
           <ProtectedSidebar />
         </aside>
 
         {/* ── Mobile drawer overlay ─────────────────────────────────────── */}
         <div
           className={cn(
-            "fixed inset-0 z-40 md:hidden",
+            "fixed inset-0 z-40 lg:hidden",
             drawerOpen ? "pointer-events-auto" : "pointer-events-none",
           )}
           aria-hidden={!drawerOpen}
@@ -111,7 +111,7 @@ export default function ProtectedShell({ children }: ProtectedShellProps) {
           <ProtectedFamilyNav />
           <main className="relative flex-1 overflow-y-auto bg-background p-md pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-lg sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <NavigationProgress />
-            {children}
+            <div className="mx-auto w-full max-w-[87.5rem]">{children}</div>
           </main>
         </div>
       </div>

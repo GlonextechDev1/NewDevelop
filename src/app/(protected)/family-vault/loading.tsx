@@ -3,7 +3,7 @@ import { CardSkeleton } from "@/components/ui/Skeletons";
 
 export default function FamilyVaultLoading() {
   return (
-    <div className="mx-auto w-full max-w-7xl" role="status" aria-label="Loading Family Vault">
+    <div className="w-full" role="status" aria-label="Loading Family Vault">
       {/* Header skeleton */}
       <div className="mb-xl">
         <div className="flex flex-col gap-md sm:flex-row sm:items-start sm:justify-between">

@@ -3,6 +3,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function PrescriptionsPage() {
   return (
     <PageShell
+      kicker="Medications"
       title="Prescriptions"
       description="View and manage prescription records."
       badge="Placeholder"

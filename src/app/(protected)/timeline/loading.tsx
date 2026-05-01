@@ -2,7 +2,7 @@ import { CardSkeleton, PageHeaderSkeleton } from "@/components/ui/Skeletons";
 
 export default function TimelineLoading() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-md py-lg sm:px-lg">
+    <div className="w-full">
       <PageHeaderSkeleton description />
       <div className="mt-2xl space-y-4">
         <CardSkeleton header lines={2} />

@@ -11,6 +11,7 @@ export default async function RequestDetailPage({
 
   return (
     <PageShell
+      kicker="Records request"
       title="Request Detail"
       description={`Viewing request ${requestId}`}
       badge="Placeholder"

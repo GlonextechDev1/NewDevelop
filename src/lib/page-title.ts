@@ -22,7 +22,7 @@ export function getProtectedPageTitle(pathname: string): string {
     normalized.startsWith("/family-vault/") &&
     normalized !== "/family-vault"
   ) {
-    return "Family profile";
+    return "Health Vault";
   }
   if (normalized.startsWith("/provider-upload/")) {
     return "Provider upload";

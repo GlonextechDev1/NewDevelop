@@ -2,7 +2,7 @@ import { ListSkeleton, PageHeaderSkeleton } from "@/components/ui/Skeletons";
 
 export default function RequestsLoading() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-md py-lg sm:px-lg">
+    <div className="w-full">
       <PageHeaderSkeleton description />
       <div className="mt-2xl">
         <ListSkeleton rows={5} />

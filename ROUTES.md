@@ -30,8 +30,23 @@ src/app/
 │   │   └── page.tsx                    # /dashboard
 │   ├── family-vault/
 │   │   ├── page.tsx                    # /family-vault
+│   │   ├── ui-standards/
+│   │   │   ├── page.tsx                # /family-vault/ui-standards
+│   │   │   ├── validation/page.tsx     # /family-vault/ui-standards/validation
+│   │   │   ├── spacing/page.tsx        # /family-vault/ui-standards/spacing
+│   │   │   ├── tabs/page.tsx           # /family-vault/ui-standards/tabs
+│   │   │   ├── modals-drawers/page.tsx # /family-vault/ui-standards/modals-drawers
+│   │   │   ├── responsiveness/page.tsx # /family-vault/ui-standards/responsiveness
+│   │   │   ├── testing/page.tsx        # /family-vault/ui-standards/testing
+│   │   │   └── documentation/page.tsx  # /family-vault/ui-standards/documentation
 │   │   └── [profileId]/
-│   │       └── page.tsx               # /family-vault/:profileId
+│   │       ├── page.tsx                # /family-vault/:profileId
+│   │       ├── [section]/
+│   │       │   └── page.tsx            # /family-vault/:profileId/:section
+│   │       ├── independent-transfer/
+│   │       │   ├── page.tsx            # /family-vault/:profileId/independent-transfer (PD-940)
+│   │       │   └── loading.tsx
+│   │       └── loading.tsx
 │   ├── uploads/
 │   │   └── page.tsx                    # /uploads
 │   ├── timeline/

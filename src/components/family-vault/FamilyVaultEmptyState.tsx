@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Heart, Shield, UserPlus, Users } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Heart, type LucideIcon, Shield, UserPlus } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 
+import familyVaultHeroImage from "@/assets/images4.jpeg";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { fadeInUp, stagger } from "@/lib/motion";
@@ -16,16 +17,39 @@ export interface FamilyVaultEmptyStateProps {
 
 /* ── Trust Points ────────────────────────────────────────────────────────── */
 
-interface TrustPoint {
-  icon: LucideIcon;
-  text: string;
-}
+type TrustPoint =
+  | { kind: "icon"; icon: LucideIcon; text: string }
+  | { kind: "image"; image: StaticImageData; text: string };
 
 const TRUST_POINTS: TrustPoint[] = [
-  { icon: Shield, text: "HIPAA-grade encryption on every record" },
-  { icon: Users, text: "Manage care for your entire family" },
-  { icon: Heart, text: "Built for families who take health seriously" },
+  { kind: "icon", icon: Shield, text: "HIPAA-grade encryption on every record" },
+  {
+    kind: "image",
+    image: familyVaultHeroImage,
+    text: "Manage care for your entire family",
+  },
+  { kind: "icon", icon: Heart, text: "Built for families who take health seriously" },
 ];
+
+function TrustPointLeading({ point }: { point: TrustPoint }) {
+  if (point.kind === "icon") {
+    const Icon = point.icon;
+    return (
+      <Icon size={14} className="shrink-0 text-trust" aria-hidden="true" />
+    );
+  }
+  return (
+    <span className="relative block h-3.5 w-3.5 shrink-0 overflow-hidden rounded-sm ring-1 ring-trust/20">
+      <Image
+        src={point.image}
+        alt=""
+        fill
+        className="object-cover"
+        sizes="14px"
+      />
+    </span>
+  );
+}
 
 /* ── Component ───────────────────────────────────────────────────────────── */
 
@@ -55,11 +79,18 @@ export default function FamilyVaultEmptyState({
           aria-hidden="true"
         />
         <motion.div
-          className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-trust/10 shadow-lg"
+          className="relative h-20 w-20 overflow-hidden rounded-3xl bg-trust/10 shadow-lg"
           whileHover={reduceMotion ? undefined : { scale: 1.05, rotate: 2 }}
           transition={{ type: "spring", stiffness: 400, damping: 20 }}
         >
-          <Users size={36} className="text-trust" />
+          <Image
+            src={familyVaultHeroImage}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="80px"
+            priority
+          />
         </motion.div>
       </motion.div>
 
@@ -103,24 +134,14 @@ export default function FamilyVaultEmptyState({
       >
         <Card className="border border-trust/10">
           <CardContent className="flex flex-col gap-sm sm:flex-row sm:items-center sm:justify-center sm:gap-lg">
-            {TRUST_POINTS.map((point) => {
-              const Icon = point.icon;
-              return (
-                <div
-                  key={point.text}
-                  className="flex items-center gap-xs"
-                >
-                  <Icon
-                    size={14}
-                    className="shrink-0 text-trust"
-                    aria-hidden="true"
-                  />
-                  <span className="text-[11px] font-medium text-foreground-secondary">
-                    {point.text}
-                  </span>
-                </div>
-              );
-            })}
+            {TRUST_POINTS.map((point) => (
+              <div key={point.text} className="flex items-center gap-xs">
+                <TrustPointLeading point={point} />
+                <span className="text-[11px] font-medium text-foreground-secondary">
+                  {point.text}
+                </span>
+              </div>
+            ))}
           </CardContent>
         </Card>
       </motion.div>

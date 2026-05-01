@@ -4,6 +4,7 @@ import SectionCard from "@/components/ui/SectionCard";
 export default function ProvidersPage() {
   return (
     <PageShell
+      kicker="Network"
       title="Providers"
       description="Manage your connected healthcare providers."
       badge="Placeholder"

@@ -1,0 +1,13 @@
+<svg width="120" height="96" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sp-grad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8F5F1" />
+      <stop offset="1" stop-color="#D9E8E3" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="96" rx="16" fill="url(#sp-grad)" />
+  <circle cx="60" cy="38" r="14" fill="#0F766E" />
+  <path d="M32 80 C36 64 50 56 60 56 C70 56 84 64 88 80 Z" fill="#0F766E" opacity="0.85" />
+  <circle cx="92" cy="22" r="6" fill="#26A882" />
+  <circle cx="22" cy="74" r="4" fill="#26A882" opacity="0.6" />
+</svg>

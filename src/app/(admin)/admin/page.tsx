@@ -3,6 +3,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function AdminPage() {
   return (
     <PageShell
+      kicker="Operations"
       title="Admin Panel"
       description="System administration and user management."
       badge="Placeholder"

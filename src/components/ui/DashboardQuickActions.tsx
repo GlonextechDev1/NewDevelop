@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 
 import { Card, CardContent } from "@/components/ui/Card";
-import { ROUTES } from "@/config/routes";
+import { ROUTES, uploadsHref } from "@/config/routes";
 import { fadeInUp, stagger } from "@/lib/motion";
 
 /* ── Quick Action config ───────────────────────────────────────────────── */
@@ -35,7 +35,7 @@ const QUICK_ACTION_CARDS: QuickAction[] = [
     title: "Upload Record",
     description: "Add lab results, imaging, prescriptions or any medical document to your vault.",
     icon: Upload,
-    href: ROUTES.uploads,
+    href: uploadsHref({ startUpload: true }),
     iconBg: "bg-primary/10",
     iconColor: "text-primary",
     hoverBorder: "group-hover:border-primary/25",
@@ -98,12 +98,14 @@ export default function DashboardQuickActions({
       variants={stagger(60)}
       initial="hidden"
       animate="visible"
-      className="mb-xl pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
+      className="mb-0 pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
     >
       <motion.div variants={fadeInUp} className="mb-md flex items-end justify-between">
         <div>
-          <h2 className="text-base font-bold text-foreground">Quick Actions</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <h2 className="font-display text-lg font-bold text-foreground">
+            Quick Actions
+          </h2>
+          <p className="mt-0.5 font-sans text-xs text-muted-foreground">
             Common tasks — one tap away.
           </p>
         </div>
@@ -119,7 +121,9 @@ export default function DashboardQuickActions({
           const isActionable = action.id === "add-member" && onAddMember;
 
           const cardContent = (
-            <Card className={`flex h-full flex-col border border-transparent transition-all duration-300 group-hover:shadow-md group-focus-visible:shadow-md ${action.hoverBorder}`}>
+            <Card
+              className={`flex h-full flex-col border border-transparent transition-all duration-300 group-hover:border-border/80 group-focus-visible:border-border/80 ${action.hoverBorder}`}
+            >
               <CardContent className="flex flex-1 flex-col gap-tight">
                 <motion.div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${action.iconBg} ${action.iconColor}`}
@@ -132,7 +136,7 @@ export default function DashboardQuickActions({
                   <Icon size={20} aria-hidden="true" />
                 </motion.div>
 
-                <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors duration-200">
+                <h3 className="font-display text-sm font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
                   {action.title}
                 </h3>
 

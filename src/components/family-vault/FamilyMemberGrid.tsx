@@ -8,10 +8,14 @@ import FamilyProfileCard, {
 } from "@/components/family-vault/FamilyProfileCard";
 import FamilyProfileListRow from "@/components/family-vault/FamilyProfileListRow";
 import FamilyVaultEmptyState from "@/components/family-vault/FamilyVaultEmptyState";
+import {
+  familyVaultGridClass,
+  FamilyVaultSectionHeader,
+} from "@/components/family-vault/FamilyVaultLayout";
 import IncompleteSetupBanner, {
   type IncompleteProfileSummary,
 } from "@/components/family-vault/IncompleteSetupBanner";
-import { ViewToggle, type ViewOption } from "@/components/ui/ViewToggle";
+import { type ViewOption, ViewToggle } from "@/components/ui/ViewToggle";
 import { fadeInUp, stagger } from "@/lib/motion";
 
 /* ── View Mode ──────────────────────────────────────────────────────────── */
@@ -23,148 +27,18 @@ const VIEW_OPTIONS: ViewOption<ViewMode>[] = [
   { value: "list", icon: List, label: "List view" },
 ];
 
-/* ── Mock Data ───────────────────────────────────────────────────────────── */
-
-const FAMILY_PROFILES: FamilyProfile[] = [
-  {
-    id: "self",
-    name: "You",
-    relationship: "Primary Account",
-    profileType: "self",
-    age: 34,
-    avatarInitials: "ME",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
-    status: "active",
-    independenceStatus: "full-access",
-    lastActivity: "Blood work results uploaded",
-    lastActivityDate: "2 hours ago",
-    recordCount: 24,
-    activePlans: 2,
-    group: "household",
-    sharedWith: 2,
-  },
-  {
-    id: "sophia",
-    name: "Sophia Williams",
-    relationship: "Daughter",
-    profileType: "child",
-    age: 8,
-    dob: "Sep 2017",
-    avatarInitials: "SW",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-trust), var(--color-primary))",
-    status: "attention",
-    independenceStatus: "full-access",
-    lastActivity: "Dental check-up due Apr 22",
-    lastActivityDate: "Upcoming",
-    recordCount: 12,
-    activePlans: 3,
-    group: "dependents",
-    alerts: 1,
-    guardianName: "You",
-  },
-  {
-    id: "james",
-    name: "James Williams",
-    relationship: "Spouse",
-    profileType: "spouse",
-    age: 36,
-    avatarInitials: "JW",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-secondary), var(--color-trust))",
-    status: "stable",
-    independenceStatus: "shared-access",
-    lastActivity: "Annual physical completed",
-    lastActivityDate: "1 week ago",
-    recordCount: 18,
-    activePlans: 1,
-    group: "household",
-    sharedWith: 1,
-  },
-  {
-    id: "margaret",
-    name: "Margaret Davis",
-    relationship: "Mother",
-    profileType: "care-managed",
-    age: 67,
-    dob: "Mar 1959",
-    avatarInitials: "MD",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-accent), var(--color-secondary))",
-    status: "active",
-    independenceStatus: "view-only",
-    lastActivity: "Cardiology follow-up notes added",
-    lastActivityDate: "3 days ago",
-    recordCount: 31,
-    activePlans: 4,
-    group: "elderly-care",
-    sharedWith: 3,
-    managedBy: "You",
-  },
-  {
-    id: "baby-liam",
-    name: "Liam Williams",
-    relationship: "Son",
-    profileType: "child",
-    age: 2,
-    dob: "Jan 2024",
-    avatarInitials: "LW",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-trust), var(--color-accent))",
-    status: "new",
-    isIncomplete: true,
-    completionPercent: 40,
-    lastActivity: "",
-    lastActivityDate: "",
-    recordCount: 0,
-    activePlans: 0,
-    group: "dependents",
-    guardianName: "You",
-  },
-  {
-    id: "uncle-robert",
-    name: "Robert Williams",
-    relationship: "Uncle",
-    profileType: "dependent",
-    age: 58,
-    avatarInitials: "RW",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-secondary), var(--color-primary))",
-    status: "inactive",
-    isLocked: true,
-    lockReason: "Pending family verification",
-    lastActivity: "",
-    lastActivityDate: "",
-    recordCount: 0,
-    activePlans: 0,
-    group: "extended",
-  },
-  {
-    id: "son-ethan",
-    name: "Ethan Williams",
-    relationship: "Son",
-    profileType: "child",
-    age: 12,
-    dob: "Jun 2013",
-    avatarInitials: "EW",
-    avatarGradient:
-      "linear-gradient(135deg, var(--color-primary), var(--color-trust))",
-    status: "active",
-    independenceStatus: "full-access",
-    lastActivity: "Vaccination record added",
-    lastActivityDate: "5 days ago",
-    recordCount: 0,
-    activePlans: 1,
-    group: "dependents",
-    guardianName: "You",
-  },
-];
-
 /* ── Component ───────────────────────────────────────────────────────────── */
 
+/**
+ * `profiles` is **required**. Loading and error states are owned by the
+ * page (`useFamilyProfiles` from `@/lib/queries/family-profile`) so the
+ * grid stays a pure presentational component. The previous inline
+ * `FAMILY_PROFILES` constant moved to
+ * `src/lib/api/_mocks/family-profile-fixtures.ts` (snake_case DTO
+ * shape) and is served via the API boundary like every other read.
+ */
 export interface FamilyMemberGridProps {
-  profiles?: FamilyProfile[];
+  profiles: FamilyProfile[];
   viewMode?: ViewMode;
   onViewModeChange?: (mode: ViewMode) => void;
   onQuickAction?: (action: string, profileId: string) => void;
@@ -173,7 +47,7 @@ export interface FamilyMemberGridProps {
 }
 
 export default function FamilyMemberGrid({
-  profiles = FAMILY_PROFILES,
+  profiles,
   viewMode = "grid",
   onViewModeChange,
   onQuickAction,
@@ -205,26 +79,25 @@ export default function FamilyMemberGrid({
       {/* ── Section Header ──────────────────────────────────────────── */}
       <motion.div
         variants={fadeInUp}
-        className="mb-md flex items-end justify-between"
       >
-        <div>
-          <h2 className="text-base font-bold text-foreground">
-            Family Profiles
-          </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {isEmpty
+        <FamilyVaultSectionHeader
+          title="Family Profiles"
+          description={
+            isEmpty
               ? "Get started by adding your first family member."
-              : "Tap any profile to view their complete health world."}
-          </p>
-        </div>
-        {!isEmpty && onViewModeChange && (
-          <ViewToggle
-            options={VIEW_OPTIONS}
-            value={viewMode}
-            onChange={onViewModeChange}
-            layoutId="family-profiles-view-toggle"
-          />
-        )}
+              : "Tap any profile to view their complete health world."
+          }
+          actions={
+            !isEmpty && onViewModeChange ? (
+              <ViewToggle
+                options={VIEW_OPTIONS}
+                value={viewMode}
+                onChange={onViewModeChange}
+                layoutId="family-profiles-view-toggle"
+              />
+            ) : undefined
+          }
+        />
       </motion.div>
 
       {/* ── Incomplete Setup Banner ────────────────────────────────── */}
@@ -251,7 +124,7 @@ export default function FamilyMemberGrid({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
               role="list"
-              className="grid gap-md grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              className={familyVaultGridClass}
             >
               {profiles.map((profile, i) => (
                 <div key={profile.id} role="listitem">

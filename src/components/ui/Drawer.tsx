@@ -1,10 +1,12 @@
 "use client";
 
+import { useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import {
   type ReactNode,
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -22,8 +24,15 @@ export interface DrawerProps {
   children: ReactNode;
   headerActions?: ReactNode;
   className?: string;
+  bodyClassName?: string;
   width?: "sm" | "md" | "lg";
 }
+
+const DRAWER_WIDTH: Record<NonNullable<DrawerProps["width"]>, string> = {
+  sm: "32rem",
+  md: "40rem",
+  lg: "56rem",
+};
 
 /* ── Component ───────────────────────────────────────────────────────────── */
 
@@ -35,7 +44,13 @@ export function Drawer({
   children,
   headerActions,
   className,
+  bodyClassName,
+  width = "md",
 }: DrawerProps) {
+  const idRoot = useId();
+  const titleId = title ? `${idRoot}-title` : undefined;
+  const descId = description ? `${idRoot}-desc` : undefined;
+  const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
@@ -65,10 +80,9 @@ export function Drawer({
       const focusable = panelRef.current.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
-      if (focusable.length === 0) return;
-
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
 
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
@@ -112,7 +126,9 @@ export function Drawer({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "1rem",
+        boxSizing: "border-box",
+        padding:
+          "max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left))",
       }}
     >
       {/* ── Backdrop ───────────────────────────────────────── */}
@@ -125,7 +141,7 @@ export function Drawer({
           backgroundColor: "rgba(0, 0, 0, 0.5)",
           backdropFilter: "blur(4px)",
           WebkitBackdropFilter: "blur(4px)",
-          transition: "opacity 200ms ease",
+          transition: reduceMotion ? "none" : "opacity 200ms ease",
           opacity: visible ? 1 : 0,
         }}
       />
@@ -135,36 +151,50 @@ export function Drawer({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
+        aria-describedby={descId}
         tabIndex={-1}
-        className={cn("flex flex-col outline-none", className)}
+        className={cn(
+          "flex max-h-[min(92dvh,56rem)] w-full min-w-0 flex-col outline-none",
+          className,
+        )}
         style={{
           position: "relative",
-          width: "100%",
-          maxWidth: "40rem",
-          maxHeight: "min(90vh, 56rem)",
+          maxWidth: DRAWER_WIDTH[width],
+          maxHeight: "min(92dvh, 56rem)",
           backgroundColor: "var(--color-card, #ffffff)",
           border: "1px solid var(--color-border, #e5e7eb)",
           borderRadius: "1rem",
           boxShadow:
             "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05)",
-          transition:
-            "opacity 250ms ease, transform 250ms cubic-bezier(0.32, 0.72, 0, 1)",
+          transition: reduceMotion
+            ? "none"
+            : "opacity 250ms ease, transform 250ms cubic-bezier(0.32, 0.72, 0, 1)",
           opacity: visible ? 1 : 0,
-          transform: visible ? "scale(1) translateY(0)" : "scale(0.96) translateY(8px)",
+          transform: reduceMotion
+            ? "none"
+            : visible
+              ? "scale(1) translateY(0)"
+              : "scale(0.96) translateY(8px)",
         }}
       >
         {/* ── Header ───────────────────────────────────────── */}
         {(title || headerActions) && (
-          <div className="flex shrink-0 items-start justify-between border-b border-border/50 px-lg py-md">
+          <div className="flex shrink-0 items-start justify-between gap-sm border-b border-border/50 px-md py-md sm:px-lg">
             <div className="min-w-0 flex-1">
-              {title && (
-                <h2 className="text-lg font-bold text-foreground">
+              {title && titleId && (
+                <h2
+                  id={titleId}
+                  className="text-lg font-bold text-foreground"
+                >
                   {title}
                 </h2>
               )}
-              {description && (
-                <p className="mt-0.5 text-xs text-foreground-secondary">
+              {description && descId && (
+                <p
+                  id={descId}
+                  className="mt-0.5 text-xs text-foreground-secondary"
+                >
                   {description}
                 </p>
               )}
@@ -175,17 +205,20 @@ export function Drawer({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-border/30 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                aria-label="Close dialog"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-border/30 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
               >
-                <X size={18} />
+                <X size={18} aria-hidden />
               </button>
             </div>
           </div>
         )}
 
         {/* ── Body ─────────────────────────────────────────── */}
-        <div className="flex-1 overflow-y-auto" style={{ borderRadius: "0 0 1rem 1rem" }}>
+        <div
+          className={cn("flex-1 overflow-y-auto", bodyClassName)}
+          style={{ borderRadius: "0 0 1rem 1rem" }}
+        >
           {children}
         </div>
       </div>

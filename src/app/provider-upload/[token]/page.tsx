@@ -13,6 +13,7 @@ export default async function ProviderUploadPage({
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8 sm:py-12">
       <div className="w-full max-w-lg">
         <PageShell
+          kicker="Secure transfer"
           title="Provider Upload"
           description={`Upload clinical records using token ${token}`}
           badge="Placeholder"

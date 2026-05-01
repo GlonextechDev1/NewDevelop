@@ -7,9 +7,11 @@ import {
   Shield,
   SlidersHorizontal,
   UserPlus,
-  Users,
 } from "lucide-react";
+import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
+
+import familyVaultHeroImage from "@/assets/images4.jpeg";
 
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -58,12 +60,20 @@ export default function FamilyVaultHeader({
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const val = e.target.value;
-      onSearchChange ? onSearchChange(val) : setInternalSearch(val);
+      if (onSearchChange) {
+        onSearchChange(val);
+      } else {
+        setInternalSearch(val);
+      }
     },
     [onSearchChange],
   );
   const handleSearchClear = useCallback(() => {
-    onSearchChange ? onSearchChange("") : setInternalSearch("");
+    if (onSearchChange) {
+      onSearchChange("");
+    } else {
+      setInternalSearch("");
+    }
   }, [onSearchChange]);
 
   return (
@@ -74,13 +84,16 @@ export default function FamilyVaultHeader({
       animate="visible"
       className="mb-xl"
     >
+      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        Health hub
+      </p>
       {/* ── Row 1: Identity + Primary CTA ─────────────────────────────── */}
       <motion.div
         variants={fadeInUp}
         className="flex flex-col gap-md sm:flex-row sm:items-start sm:justify-between"
       >
         {/* Left — Icon + Title + Subtitle */}
-        <div className="flex min-w-0 items-center gap-md">
+        <div className="flex min-w-0 items-start gap-sm sm:items-center sm:gap-md">
           <motion.div
             className="relative shrink-0"
             whileHover={reduceMotion ? undefined : { scale: 1.05 }}
@@ -94,8 +107,15 @@ export default function FamilyVaultHeader({
               }}
               aria-hidden="true"
             />
-            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-trust/10 shadow-lg sm:h-16 sm:w-16">
-              <Users size={28} className="text-trust" />
+            <div className="relative h-12 w-12 overflow-hidden rounded-2xl bg-trust/10 shadow-lg sm:h-16 sm:w-16">
+              <Image
+                src={familyVaultHeroImage}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="64px"
+                priority
+              />
             </div>
           </motion.div>
 
@@ -117,7 +137,7 @@ export default function FamilyVaultHeader({
         {/* Right — CTA + encryption badge */}
         <motion.div
           variants={fadeInUp}
-          className="flex shrink-0 flex-wrap items-center gap-sm"
+          className="flex w-full shrink-0 flex-wrap items-center gap-sm sm:w-auto"
         >
           {actions}
 
@@ -125,12 +145,12 @@ export default function FamilyVaultHeader({
             variant="primary"
             leftIcon={CtaIcon}
             onClick={onCtaClick}
-            className="touch-manipulation"
+            className="min-h-11 w-full touch-manipulation sm:w-auto"
           >
             {ctaLabel}
           </Button>
 
-          <div className="flex items-center gap-xs rounded-lg bg-trust/5 px-tight py-xs">
+          <div className="flex w-full items-center justify-center gap-xs rounded-lg bg-trust/5 px-tight py-xs sm:w-auto">
             <Shield size={14} className="text-trust" aria-hidden="true" />
             <span className="text-[10px] font-bold uppercase tracking-widest text-trust">
               HIPAA-Grade Encryption
@@ -147,7 +167,7 @@ export default function FamilyVaultHeader({
         >
           {/* Search */}
           {showSearch && (
-            <div className="w-full sm:max-w-sm">
+            <div className="w-full md:max-w-md lg:max-w-lg">
               <SearchInput
                 value={searchValue}
                 onChange={handleSearchChange}
@@ -160,13 +180,13 @@ export default function FamilyVaultHeader({
 
           {/* Filter + Sort */}
           {showFilters && (
-            <div className="flex items-center gap-sm">
+            <div className="flex w-full flex-wrap items-center gap-sm sm:w-auto">
               <Button
                 variant="outline"
                 size="sm"
                 leftIcon={Filter}
                 onClick={onFilterClick}
-                className="touch-manipulation"
+                className="min-h-11 flex-1 touch-manipulation sm:flex-none"
               >
                 Filter
               </Button>
@@ -175,7 +195,7 @@ export default function FamilyVaultHeader({
                 size="sm"
                 leftIcon={SlidersHorizontal}
                 onClick={onSortClick}
-                className="touch-manipulation"
+                className="min-h-11 flex-1 touch-manipulation sm:flex-none"
               >
                 Sort
               </Button>

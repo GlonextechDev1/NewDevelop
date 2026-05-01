@@ -11,8 +11,12 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import {
+  familyVaultGridClass,
+  FamilyVaultSectionHeader,
+} from "@/components/family-vault/FamilyVaultLayout";
 import { Card, CardContent } from "@/components/ui/Card";
-import { ROUTES } from "@/config/routes";
+import { ROUTES, uploadsHref } from "@/config/routes";
 import { fadeInUp, stagger } from "@/lib/motion";
 
 interface QuickAction {
@@ -42,7 +46,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: "Upload Records",
     description: "Add lab results, imaging, or prescriptions to any profile.",
     icon: Upload,
-    href: ROUTES.uploads,
+    href: uploadsHref({ startUpload: true }),
     iconBg: "bg-primary/10",
     iconColor: "text-primary",
     hoverBorder: "group-hover:border-primary/25",
@@ -90,20 +94,17 @@ export default function FamilyVaultQuickActions({
     >
       <motion.div
         variants={fadeInUp}
-        className="mb-md flex items-end justify-between"
       >
-        <div>
-          <h2 className="text-base font-bold text-foreground">Quick Actions</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            Manage your family&apos;s health in one tap.
-          </p>
-        </div>
+        <FamilyVaultSectionHeader
+          title="Quick Actions"
+          description="Manage your family's health in one tap."
+        />
       </motion.div>
 
       <motion.div
         variants={fadeInUp}
         role="list"
-        className="grid gap-md grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4"
+        className={familyVaultGridClass}
       >
         {QUICK_ACTIONS.map((action) => {
           const Icon = action.icon;

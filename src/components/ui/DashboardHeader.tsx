@@ -9,14 +9,15 @@ import {
   Share2,
   Stethoscope,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
-import { ROUTES } from "@/config/routes";
+import { ROUTES, uploadsHref } from "@/config/routes";
 import { fadeInUp, stagger } from "@/lib/motion";
-import { getFirstName, getGreeting, getInitials } from "@/lib/utils";
+import { getFirstName, getGreeting } from "@/lib/utils";
 import { useAuth } from "@/providers/AuthProvider";
 
 /* ── Quick Actions ─────────────────────────────────────────────────────── */
@@ -25,7 +26,7 @@ const QUICK_ACTIONS = [
   {
     label: "Upload Document",
     icon: FileUp,
-    href: ROUTES.uploads,
+    href: uploadsHref({ startUpload: true }),
     variant: "secondary" as const,
   },
   {
@@ -77,6 +78,8 @@ const SUMMARY_CARDS = [
   },
 ];
 
+const DEFAULT_USER_AVATAR = "/images/profile/user-default.jpg";
+
 /* ── Component ─────────────────────────────────────────────────────────── */
 
 export default function DashboardHeader() {
@@ -85,7 +88,10 @@ export default function DashboardHeader() {
 
   const displayName = user?.name ?? "there";
   const firstName = getFirstName(displayName);
-  const initials = user ? getInitials(user.name) : "?";
+  const avatarSrc =
+    user?.imageUrl?.trim() && user.imageUrl.trim().length > 0
+      ? user.imageUrl.trim()
+      : DEFAULT_USER_AVATAR;
 
   return (
     <motion.section
@@ -93,15 +99,18 @@ export default function DashboardHeader() {
       variants={stagger(80)}
       initial="hidden"
       animate="visible"
-      className="mb-xl pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
+      className="mb-0 pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
     >
+      <p className="mb-sm font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+        Command center
+      </p>
       {/* ── Row 1: Welcome + Profile + Quick Actions ─────────────────── */}
       <motion.div
         variants={fadeInUp}
         className="mb-lg flex flex-col gap-md sm:flex-row sm:items-center sm:justify-between"
       >
         {/* Left — avatar + greeting */}
-        <div className="flex min-w-0 items-center gap-md">
+        <div className="flex min-w-0 flex-1 items-center gap-md lg:gap-lg">
           {/* Avatar with gradient ring */}
           <motion.div
             className="relative shrink-0 touch-manipulation"
@@ -115,24 +124,39 @@ export default function DashboardHeader() {
               }}
               aria-hidden="true"
             />
-            <div
-              className="relative flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white shadow-lg sm:h-14 sm:w-14 sm:text-base"
-              aria-hidden="true"
-            >
-              {initials}
+            <div className="relative h-12 w-12 overflow-hidden rounded-full bg-surface-mint shadow-primary-cta sm:h-14 sm:w-14">
+              <Image
+                src={avatarSrc}
+                alt={`${displayName} profile photo`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 48px, 56px"
+                priority
+              />
             </div>
           </motion.div>
 
-          <div className="min-w-0">
-            <h1 className="truncate text-xl font-bold text-foreground sm:text-2xl lg:text-[1.65rem]">
+          <div className="min-w-0 flex-1">
+            <h1 className="font-display truncate text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
               {getGreeting()},{" "}
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 {firstName}
               </span>
             </h1>
-            <p className="mt-0.5 truncate text-sm text-muted-foreground">
+            <p className="mt-xs truncate font-sans text-sm leading-relaxed text-muted-foreground">
               Your health ecosystem is secure and up to date.
             </p>
+          </div>
+
+          <div className="hidden shrink-0 md:block" aria-hidden="true">
+            <Image
+              src="/images/profile/hero-vault.svg"
+              alt=""
+              width={160}
+              height={120}
+              className="h-[100px] w-auto opacity-95 sm:h-[120px]"
+              priority
+            />
           </div>
         </div>
 
@@ -174,10 +198,12 @@ export default function DashboardHeader() {
               }
               className="group touch-manipulation"
             >
-              <Card className={`h-full border border-transparent transition-all duration-300 hover:shadow-md ${card.borderAccent}`}>
+              <Card
+                className={`h-full border border-transparent transition-all duration-300 hover:border-border/80 ${card.borderAccent}`}
+              >
                 <CardContent className="flex flex-col gap-tight">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-xs text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <div className="flex items-center gap-xs font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                       <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${card.iconBg} transition-transform duration-300 group-hover:scale-110`}>
                         <Icon size={14} className={card.accentClass} />
                       </div>

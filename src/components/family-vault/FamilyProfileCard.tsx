@@ -13,12 +13,15 @@ import {
   Upload,
   UserCheck,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent } from "@/components/ui/Card";
 import { ROUTES } from "@/config/routes";
 import { fadeInUp } from "@/lib/motion";
+
+import { stockProfileAvatarForId } from "./stockProfileAvatar";
 
 /* ── Types ───────────────────────────────────────────────────────────────── */
 
@@ -81,13 +84,43 @@ export interface FamilyProfileCardProps {
 
 const STATUS_CONFIG: Record<
   ProfileStatus,
-  { label: string; variant: "success" | "warning" | "info" | "outline" | "secondary" }
+  {
+    label: string;
+    variant: "success" | "warning" | "info" | "outline" | "secondary";
+    chipClassName: string;
+    dotClassName: string;
+  }
 > = {
-  active: { label: "Active", variant: "success" },
-  attention: { label: "Needs Attention", variant: "warning" },
-  stable: { label: "Up to Date", variant: "info" },
-  new: { label: "New Profile", variant: "outline" },
-  inactive: { label: "Inactive", variant: "secondary" },
+  active: {
+    label: "Regimen Stable",
+    variant: "success",
+    chipClassName: "bg-primary/10 text-primary",
+    dotClassName: "bg-primary",
+  },
+  attention: {
+    label: "Action Required",
+    variant: "warning",
+    chipClassName: "bg-warning-subtle text-warning-foreground",
+    dotClassName: "bg-warning",
+  },
+  stable: {
+    label: "Regimen Stable",
+    variant: "info",
+    chipClassName: "bg-primary/10 text-primary",
+    dotClassName: "bg-primary",
+  },
+  new: {
+    label: "Setup Required",
+    variant: "outline",
+    chipClassName: "bg-warning-subtle text-warning-foreground",
+    dotClassName: "bg-warning",
+  },
+  inactive: {
+    label: "Review Needed",
+    variant: "secondary",
+    chipClassName: "bg-teal-pale text-foreground-secondary",
+    dotClassName: "bg-muted-foreground",
+  },
 };
 
 const PROFILE_TYPE_CONFIG: Record<
@@ -188,7 +221,7 @@ export default function FamilyProfileCard({
         >
           <CardContent className="flex flex-1 flex-col gap-sm">
             {/* ── Identity Row ─────────────────────────────────────────── */}
-            <div className="flex items-start gap-sm">
+            <div className="flex flex-col items-center gap-sm">
               <motion.div
                 className="relative shrink-0"
                 initial={reduceMotion ? false : { scale: 0.8, opacity: 0 }}
@@ -201,27 +234,29 @@ export default function FamilyProfileCard({
                   delay: animationIndex * 0.08,
                 }}
               >
-                {profile.avatarUrl && !isLocked ? (
-                  <img
-                    src={profile.avatarUrl}
-                    alt=""
-                    className="h-12 w-12 rounded-full object-cover shadow-md sm:h-14 sm:w-14"
-                  />
-                ) : (
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold shadow-md sm:h-14 sm:w-14 ${
-                      isLocked ? "bg-border/50 text-muted-foreground" : "text-white"
-                    }`}
-                    style={isLocked ? undefined : { background: profile.avatarGradient }}
-                    aria-hidden="true"
-                  >
+                <div className="relative grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-primary to-accent p-[3px] shadow-md sm:h-16 sm:w-16">
+                  <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-white bg-teal-pale">
                     {isLocked ? (
-                      <Lock size={20} aria-hidden="true" />
+                      <div className="grid h-full w-full place-items-center text-muted-foreground">
+                        <Lock size={20} aria-hidden="true" />
+                      </div>
+                    ) : profile.avatarUrl ? (
+                      <img
+                        src={profile.avatarUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
-                      profile.avatarInitials
+                      <Image
+                        src={stockProfileAvatarForId(profile.id)}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="64px"
+                      />
                     )}
                   </div>
-                )}
+                </div>
 
                 {/* Attention pulse */}
                 {profile.status === "attention" && !isLocked && (
@@ -230,7 +265,7 @@ export default function FamilyProfileCard({
                     aria-label="Needs attention"
                   >
                     <span className="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-warning opacity-75" />
-                    <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-warning" />
+                    <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-warning" />
                   </span>
                 )}
 
@@ -251,7 +286,7 @@ export default function FamilyProfileCard({
 
               <div className="min-w-0 flex-1">
                 <p
-                  className={`truncate text-sm font-bold transition-colors ${
+                  className={`truncate text-lg font-bold transition-colors ${
                     isLocked
                       ? "text-muted-foreground"
                       : "text-foreground group-hover:text-primary"
@@ -281,9 +316,15 @@ export default function FamilyProfileCard({
                   Locked
                 </Badge>
               ) : (
-                <Badge variant={statusCfg.variant} className="text-[9px]" dot>
+                <span
+                  className={`inline-flex items-center gap-xs rounded-full px-sm py-xs text-[10px] font-bold ${statusCfg.chipClassName}`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${statusCfg.dotClassName}`}
+                    aria-hidden="true"
+                  />
                   {statusCfg.label}
-                </Badge>
+                </span>
               )}
 
               {isIncomplete && !isLocked && (
@@ -353,7 +394,7 @@ export default function FamilyProfileCard({
             </div>
 
             {/* ── Stats / Completion / Empty ────────────────────────────── */}
-            <div className="mt-auto border-t border-border/40 pt-sm">
+            <div className="flex flex-col items-center mt-auto border-t border-border/40 pt-sm">
               {isLocked ? (
                 <div className="flex items-center gap-xs py-1">
                   <Lock size={12} className="text-muted-foreground" aria-hidden="true" />
@@ -392,14 +433,14 @@ export default function FamilyProfileCard({
                 </div>
               ) : (
                 <div className="flex items-center gap-md">
-                  <div>
+                  <div className="flex flex-col items-center">
                     <p className="text-lg font-bold text-foreground">
                       {profile.recordCount}
                     </p>
                     <p className="text-[10px] text-muted-foreground">Records</p>
                   </div>
                   <div className="h-6 w-px bg-border/50" aria-hidden="true" />
-                  <div>
+                  <div className="flex flex-col items-center">
                     <p className="text-lg font-bold text-foreground">
                       {profile.activePlans}
                     </p>
@@ -408,7 +449,7 @@ export default function FamilyProfileCard({
                   {profile.sharedWith != null && profile.sharedWith > 0 && (
                     <>
                       <div className="h-6 w-px bg-border/50" aria-hidden="true" />
-                      <div>
+                      <div className="flex flex-col items-center">
                         <p className="text-lg font-bold text-foreground">
                           {profile.sharedWith}
                         </p>

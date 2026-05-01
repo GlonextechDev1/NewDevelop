@@ -23,12 +23,17 @@ export interface User {
   id: string;
   email: string;
   name: string;
+  /** Profile photo — absolute URL or path under `public/` (leading `/`). */
+  imageUrl?: string;
 }
+
+const DEFAULT_USER_AVATAR = "/images/profile/user-default.jpg";
 
 const DEMO_USER: User = {
   id: "demo-user-001",
   email: "bruno.silva@example.com",
   name: "Bruno Silva",
+  imageUrl: DEFAULT_USER_AVATAR,
 };
 
 function mapAuthUser(u: AuthUser): User {
@@ -37,6 +42,7 @@ function mapAuthUser(u: AuthUser): User {
     id: u.id,
     email: u.email,
     name: name || u.email,
+    imageUrl: u.imageUrl?.trim() || DEFAULT_USER_AVATAR,
   };
 }
 
@@ -68,7 +74,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       if (auth === SIGNED_OUT) {
         setUser(null);
       } else if (raw) {
-        setUser(JSON.parse(raw) as User);
+        const parsed = JSON.parse(raw) as User;
+        setUser({
+          ...parsed,
+          imageUrl: parsed.imageUrl?.trim() || DEFAULT_USER_AVATAR,
+        });
       } else {
         setUser(DEMO_USER);
         localStorage.setItem(STORAGE_AUTH, SIGNED_IN);
@@ -82,9 +92,13 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback((next: User) => {
+    const normalized: User = {
+      ...next,
+      imageUrl: next.imageUrl?.trim() || DEFAULT_USER_AVATAR,
+    };
     localStorage.setItem(STORAGE_AUTH, SIGNED_IN);
-    localStorage.setItem(STORAGE_USER, JSON.stringify(next));
-    setUser(next);
+    localStorage.setItem(STORAGE_USER, JSON.stringify(normalized));
+    setUser(normalized);
   }, []);
 
   const signInFromAuthUser = useCallback(

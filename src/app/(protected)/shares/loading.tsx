@@ -5,7 +5,7 @@ import {
 
 export default function SharesLoading() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-md py-lg sm:px-lg">
+    <div className="w-full">
       <PageHeaderSkeleton description />
       <div className="mt-2xl">
         <TableRowSkeleton rows={6} columns={4} />

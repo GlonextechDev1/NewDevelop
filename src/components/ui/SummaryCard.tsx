@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
@@ -18,6 +19,8 @@ export interface SummaryMetric {
   value: string | number;
   detail: string;
   icon: LucideIcon;
+  /** When set, shown instead of `icon` in the metric header tile. */
+  iconImage?: StaticImageData;
   iconBg: string;
   iconColor: string;
   accentBorder: string;
@@ -64,9 +67,19 @@ export function SummaryCard({ metric }: SummaryCardProps) {
         <div className="flex items-center justify-between gap-xs">
           <div className="flex min-w-0 items-center gap-xs">
             <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${metric.iconBg} transition-transform duration-300 group-hover:scale-110`}
+              className={`relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg ${metric.iconBg} transition-transform duration-300 group-hover:scale-110`}
             >
-              <Icon size={16} className={metric.iconColor} aria-hidden="true" />
+              {metric.iconImage ? (
+                <Image
+                  src={metric.iconImage}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="32px"
+                />
+              ) : (
+                <Icon size={16} className={metric.iconColor} aria-hidden="true" />
+              )}
             </div>
             <span className="truncate text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               {metric.title}

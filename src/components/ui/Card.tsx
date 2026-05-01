@@ -6,7 +6,7 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("glass rounded-card shadow-sm", className)}
+      className={cn("glass rounded-card", className)}
       {...props}
     />
   ),
@@ -17,7 +17,7 @@ const CardHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex flex-col gap-xs p-md pb-0", className)}
+      className={cn("flex flex-col gap-xs px-xl pt-xl pb-0", className)}
       {...props}
     />
   ),
@@ -38,7 +38,7 @@ CardTitle.displayName = "CardTitle";
 
 const CardContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("p-md", className)} {...props} />
+    <div ref={ref} className={cn("p-xl", className)} {...props} />
   ),
 );
 CardContent.displayName = "CardContent";
@@ -48,7 +48,7 @@ const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       ref={ref}
       className={cn(
-        "flex items-center border-t border-border/50 px-md py-tight",
+        "flex items-center border-t border-border/50 px-xl py-tight",
         className,
       )}
       {...props}

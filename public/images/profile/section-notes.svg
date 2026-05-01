@@ -1,0 +1,15 @@
+<svg width="120" height="96" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sn-grad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FEF3C7" />
+      <stop offset="1" stop-color="#E8F5F1" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="96" rx="16" fill="url(#sn-grad)" />
+  <rect x="30" y="22" width="60" height="56" rx="4" fill="#FFFFFF" />
+  <rect x="38" y="32" width="44" height="4" rx="2" fill="#3D5A52" opacity="0.7" />
+  <rect x="38" y="42" width="36" height="3" rx="1.5" fill="#3D5A52" opacity="0.5" />
+  <rect x="38" y="50" width="40" height="3" rx="1.5" fill="#3D5A52" opacity="0.5" />
+  <rect x="38" y="58" width="28" height="3" rx="1.5" fill="#3D5A52" opacity="0.5" />
+  <rect x="38" y="66" width="32" height="3" rx="1.5" fill="#3D5A52" opacity="0.5" />
+</svg>

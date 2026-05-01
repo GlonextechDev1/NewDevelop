@@ -7,6 +7,7 @@ import {
   FileUp,
   Lock,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
@@ -15,6 +16,7 @@ import { ROUTES } from "@/config/routes";
 import { fadeInUp } from "@/lib/motion";
 
 import type { FamilyProfile, ProfileStatus, ProfileType } from "./FamilyProfileCard";
+import { stockProfileAvatarForId } from "./stockProfileAvatar";
 
 /* ── Config Maps (shared with FamilyProfileCard) ─────────────────────────── */
 
@@ -90,23 +92,28 @@ export default function FamilyProfileListRow({
         >
           <div className="flex items-center gap-sm px-md py-sm">
             {/* ── Avatar ────────────────────────────────────────────── */}
-            <div className="relative shrink-0">
-              {profile.avatarUrl && !isLocked ? (
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full shadow-sm">
+              {isLocked ? (
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-border/50 text-muted-foreground"
+                  aria-hidden="true"
+                >
+                  <Lock size={16} />
+                </div>
+              ) : profile.avatarUrl ? (
                 <img
                   src={profile.avatarUrl}
                   alt=""
-                  className="h-10 w-10 rounded-full object-cover shadow-sm"
+                  className="h-10 w-10 rounded-full object-cover"
                 />
               ) : (
-                <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold shadow-sm ${
-                    isLocked ? "bg-border/50 text-muted-foreground" : "text-white"
-                  }`}
-                  style={isLocked ? undefined : { background: profile.avatarGradient }}
-                  aria-hidden="true"
-                >
-                  {isLocked ? <Lock size={16} /> : profile.avatarInitials}
-                </div>
+                <Image
+                  src={stockProfileAvatarForId(profile.id)}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="40px"
+                />
               )}
 
               {profile.status === "attention" && !isLocked && (

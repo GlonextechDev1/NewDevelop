@@ -24,6 +24,8 @@ export const AuthUserSchema = z.object({
   email: z.string().email(),
   firstName: z.string(),
   lastName: z.string(),
+  /** Profile photo — absolute URL or app-relative path (e.g. `/images/profile/...`). */
+  imageUrl: z.string().min(1).optional(),
 });
 
 export type AuthUser = z.infer<typeof AuthUserSchema>;
@@ -66,6 +68,7 @@ export async function login(data: LoginValues): Promise<LoginResponse> {
         email: data.email,
         firstName: "Test",
         lastName: "User",
+        imageUrl: "/images/profile/user-default.jpg",
       },
       tokens: {
         accessToken: "stub_access_token",
@@ -106,6 +109,7 @@ export async function register(
       email: data.email,
       firstName: data.firstName,
       lastName: data.lastName,
+      imageUrl: "/images/profile/user-default.jpg",
     },
     tokens: {
       accessToken: "stub_access_token",

@@ -116,11 +116,13 @@ export default function DashboardSummaryCards() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-40px" }}
-      className="mb-xl pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
+      className="mb-0 pl-[max(0px,env(safe-area-inset-left))] pr-[max(0px,env(safe-area-inset-right))]"
     >
       <motion.div variants={fadeInUp} className="mb-md">
-        <h2 className="text-base font-bold text-foreground">At a Glance</h2>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <h2 className="font-display text-lg font-bold text-foreground">
+          At a Glance
+        </h2>
+        <p className="mt-0.5 font-sans text-xs text-muted-foreground">
           Key metrics across your health ecosystem.
         </p>
       </motion.div>
@@ -149,7 +151,9 @@ export default function DashboardSummaryCards() {
                 className="group block h-full rounded-card outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
                 aria-label={`${card.title}: ${card.value} — ${card.detail}`}
               >
-                <Card className={`flex h-full flex-col border border-transparent transition-all duration-300 group-hover:shadow-md group-focus-visible:shadow-md ${card.hoverBorder}`}>
+                <Card
+                  className={`flex h-full flex-col border border-transparent transition-all duration-300 group-hover:border-border/80 group-focus-visible:border-border/80 ${card.hoverBorder}`}
+                >
                   <CardContent className="flex flex-1 flex-col gap-tight">
                     {/* Header: icon + title */}
                     <div className="flex items-center justify-between gap-xs">

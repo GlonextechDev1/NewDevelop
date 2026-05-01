@@ -6,6 +6,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function SharesPage() {
   return (
     <PageShell
+      kicker="Access"
       title="Shares"
       description="View and manage records shared with others."
     >

@@ -23,6 +23,8 @@ export type PageMaxWidth =
   | "full";
 
 export interface PageShellProps {
+  /** Eyebrow label (e.g. Health Vault, Workspace) — matches Stitch kicker. */
+  kicker?: string;
   title: string;
   description: string;
   breadcrumbs?: BreadcrumbItem[];
@@ -46,13 +48,14 @@ const MAX_WIDTH_CLASS: Record<PageMaxWidth, string> = {
 };
 
 export default function PageShell({
+  kicker,
   title,
   description,
   breadcrumbs,
   badge,
   actions,
   plannedSections,
-  maxWidth = "6xl",
+  maxWidth = "full",
   children,
   className,
 }: PageShellProps) {
@@ -60,6 +63,11 @@ export default function PageShell({
     <div
       className={`mx-auto w-full ${MAX_WIDTH_CLASS[maxWidth]}${className ? ` ${className}` : ""}`}
     >
+      {kicker && (
+        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          {kicker}
+        </p>
+      )}
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav className="mb-tight flex flex-wrap items-center gap-sm text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {breadcrumbs.map((crumb, i) => (
@@ -83,7 +91,7 @@ export default function PageShell({
       <div className="mb-2xl flex flex-col gap-md sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-tight">
-            <h1 className="text-xl font-bold text-foreground sm:text-2xl">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {title}
             </h1>
             {badge && (

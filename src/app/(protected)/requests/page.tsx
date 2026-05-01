@@ -6,6 +6,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function RequestsPage() {
   return (
     <PageShell
+      kicker="Records access"
       title="Requests"
       description="Track and manage records requests to healthcare providers."
     >

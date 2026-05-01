@@ -14,25 +14,32 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* ── Semantic palette (clinical / futuristic: teal + cyan + soft violet) ─ */
-  --color-primary: #167a5e;
-  --color-secondary: #0d5c4a;
-  --color-accent: #26a882;
-  --color-background: #f0f4f1;
+  /* ── Semantic palette — DESIGN.md + glassmorphic sheet (Nexus Clinical Identity) ─ */
+  --color-primary: #006565;
+  --color-secondary: #006972;
+  --color-accent: #00b4d8;
+  --color-primary-deep: #004b4b;
+  /* Surfaces & neutrals (DESIGN.md YAML) */
+  --color-surface-mint: #e8f5f1;
+  --color-surface-blue-tint: #e3f2fd;
+  --color-tag-blue-foreground: #1565c0;
+  --color-alert-coral-bg: #ffdad6;
+  --color-alert-coral-foreground: #93000a;
+  --color-background: #f5fafc;
   --color-card: #ffffff;
-  --color-border: #d9e8e3;
-  --color-foreground: #0a2822;
-  --color-foreground-secondary: #3d5a52;
-  --color-muted-foreground: #5f706a;
-  --color-success: #059669;
-  --color-trust: #4f46e5;
+  --color-border: #bec9c8;
+  --color-foreground: #171c1e;
+  --color-foreground-secondary: #3f4948;
+  --color-muted-foreground: #6f7979;
+  --color-success: #10b981;
+  --color-trust: #8b5cf6;
 
-  --color-warning: #d97706;
-  --color-warning-subtle: #fef3c7;
-  --color-warning-border: #fcd34d;
+  --color-warning: #f59e0b;
+  --color-warning-subtle: color-mix(in srgb, #f59e0b 14%, transparent);
+  --color-warning-border: color-mix(in srgb, #f59e0b 35%, transparent);
   --color-warning-foreground: #92400e;
 
-  --color-error: #dc2626;
+  --color-error: #ba1a1a;
 
   /* Non-production env badges (staging) */
   --color-staging: #ea580c;
@@ -41,13 +48,13 @@
   --color-staging-foreground: #9a3412;
 
   /* Teal tints (surfaces not covered by card/background) */
-  --color-teal-pale: #e6f4f0;
+  --color-teal-pale: #eff4f6;
 
-  --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-secondary) 8%, transparent);
-  --shadow-md: 0 8px 32px color-mix(in srgb, var(--color-secondary) 12%, transparent);
-  --shadow-lg: 0 16px 48px color-mix(in srgb, var(--color-secondary) 16%, transparent);
-  /* Primary CTA hover — derived from brand secondary */
-  --shadow-primary-cta: 0 6px 20px color-mix(in srgb, var(--color-secondary) 25%, transparent);
+  --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-primary-deep) 6%, transparent);
+  --shadow-md: 0 8px 32px color-mix(in srgb, var(--color-primary-deep) 10%, transparent);
+  --shadow-lg: 0 16px 48px color-mix(in srgb, var(--color-primary-deep) 12%, transparent);
+  --shadow-primary-cta: 0 6px 24px color-mix(in srgb, var(--color-primary) 22%, transparent),
+    0 0 32px color-mix(in srgb, var(--color-accent) 18%, transparent);
 
   /* Layered elevation (PD-217) — composable depth levels for glassmorphic UI */
   --elevation-flat: none;
@@ -60,15 +67,15 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 32px;
-  --radius-card: 16px;
+  --radius-card: 24px;
   --radius-modal: 24px;
   --radius-pill: 9999px;
 
-  /* Blur intensity (PD-218) */
+  /* Blur intensity — Nexus glass (24–40px, DESIGN.md) */
   --blur-sm: 8px;
-  --blur-md: 12px;
-  --blur-lg: 20px;
-  --blur-xl: 32px;
+  --blur-md: 24px;
+  --blur-lg: 32px;
+  --blur-xl: 40px;
 
   /* Soft border styles — translucent borders for glassmorphic surfaces (PD-218) */
   --border-soft: 1px solid color-mix(in srgb, var(--color-card) 40%, white 60%);
@@ -85,30 +92,31 @@
   --spacing-3xl: 4rem;
 
   --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    sans-serif;
+    var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
 }
 
 /* ── Dark-mode semantic overrides ─────────────────────────────────────────── */
 .dark {
-  --color-primary: #3dd4a0;
-  --color-secondary: #5ce0b8;
-  --color-accent: #26a882;
-  --color-background: #0a1f1a;
-  --color-card: #112e26;
-  --color-border: #1e3d33;
-  --color-foreground: #e8f5f0;
-  --color-foreground-secondary: #a8c5bb;
-  --color-muted-foreground: #7a9e92;
+  --color-primary: #87d4d3;
+  --color-secondary: #85d3dd;
+  --color-accent: #5eead4;
+  --color-primary-deep: #0b6969;
+  --color-background: #0a1416;
+  --color-card: #121c1e;
+  --color-border: #2c383a;
+  --color-foreground: #ecf2f4;
+  --color-foreground-secondary: #bec9c8;
+  --color-muted-foreground: #8a9a9c;
   --color-success: #34d399;
-  --color-trust: #a5b4fc;
+  --color-trust: #c4b5fd;
 
   --color-warning: #fbbf24;
   --color-warning-subtle: rgba(251, 191, 36, 0.12);
   --color-warning-border: rgba(251, 191, 36, 0.35);
   --color-warning-foreground: #fde68a;
 
-  --color-error: #f87171;
+  --color-error: #ff8877;
 
   --color-staging: #fb923c;
   --color-staging-subtle: rgba(251, 146, 60, 0.15);
@@ -116,6 +124,12 @@
   --color-staging-foreground: #fdba74;
 
   --color-teal-pale: rgba(38, 168, 130, 0.12);
+
+  --color-surface-mint: rgba(45, 212, 191, 0.1);
+  --color-surface-blue-tint: rgba(96, 165, 250, 0.12);
+  --color-tag-blue-foreground: #93c5fd;
+  --color-alert-coral-bg: rgba(248, 113, 113, 0.14);
+  --color-alert-coral-foreground: #fecaca;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -185,7 +199,9 @@
     background: color-mix(in srgb, var(--color-card) 70%, transparent);
     backdrop-filter: blur(var(--blur-md)) saturate(180%);
     -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
-    border: var(--border-soft);
+    /* Ghost edge — DESIGN.md outline-variant @ 20% opacity */
+    border: 0.5px solid color-mix(in srgb, var(--color-border) 20%, transparent);
+    box-shadow: none;
   }
 
   .dark .glass {
@@ -287,6 +303,11 @@
 @layer utilities {
   .animate-shimmer {
     animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* DESIGN.md — Manrope for display / headings (paired with Inter on body) */
+  .font-display {
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
   }
 }
 

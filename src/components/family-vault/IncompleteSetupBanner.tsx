@@ -78,7 +78,8 @@ export default function IncompleteSetupBanner({
     profiles.reduce((sum, p) => sum + p.completionPercent, 0) / profiles.length,
   );
 
-  const firstProfile = profiles[0];
+  // Safe: `profiles.length === 0` returned above, so index 0 is defined.
+  const firstProfile = profiles[0]!;
 
   return (
     <motion.div

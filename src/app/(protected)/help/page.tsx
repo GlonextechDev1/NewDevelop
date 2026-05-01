@@ -3,6 +3,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function HelpPage() {
   return (
     <PageShell
+      kicker="Support"
       title="Help"
       description="FAQs, support resources, and contact information."
       badge="Placeholder"

@@ -8,20 +8,20 @@ import { type ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-sm font-semibold transition-all outline-none focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-sm font-semibold transition-all outline-none focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       variant: {
         primary:
-          "bg-secondary text-white hover:bg-primary hover:-translate-y-px hover:shadow-primary-cta rounded-pill",
+          "rounded-pill bg-gradient-to-r from-primary to-accent text-white shadow-sm hover:scale-[1.02] hover:shadow-primary-cta motion-reduce:hover:scale-100",
         secondary:
-          "bg-teal-pale text-secondary hover:bg-accent/20 rounded-pill",
+          "rounded-pill border border-transparent bg-transparent text-primary underline-offset-4 hover:underline hover:border-border/0",
         ghost:
           "bg-transparent text-foreground-secondary hover:bg-teal-pale hover:text-secondary rounded-lg",
         outline:
-          "border border-border bg-transparent text-foreground-secondary hover:bg-teal-pale hover:text-secondary hover:border-accent rounded-pill",
+          "rounded-pill border border-border bg-transparent text-foreground-secondary hover:border-primary/35 hover:bg-teal-pale/80 hover:text-primary",
         danger:
-          "bg-error text-white hover:bg-error/90 hover:-translate-y-px rounded-pill",
+          "rounded-pill bg-error text-white hover:bg-error/90 hover:scale-[1.01] motion-reduce:hover:scale-100",
       },
       size: {
         sm: "h-8 px-tight py-xs text-xs",

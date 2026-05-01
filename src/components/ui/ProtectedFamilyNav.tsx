@@ -54,10 +54,10 @@ function NavGroupDropdown({
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "flex shrink-0 touch-manipulation items-center gap-xs whitespace-nowrap rounded-lg px-tight py-sm text-sm font-medium transition-colors",
+          "flex shrink-0 touch-manipulation items-center gap-xs whitespace-nowrap rounded-full px-md py-2 text-sm font-semibold transition-colors",
           active
-            ? "bg-teal-pale text-secondary"
-            : "text-foreground-secondary hover:bg-teal-pale/70 hover:text-secondary",
+            ? "bg-surface-mint text-secondary ring-1 ring-inset ring-secondary/10"
+            : "text-foreground-secondary hover:bg-teal-pale/60 hover:text-secondary",
         )}
       >
         {FirstIcon && (
@@ -98,8 +98,8 @@ function NavGroupDropdown({
                   className={cn(
                     "flex w-full items-center gap-sm px-tight py-sm text-left text-sm font-medium transition-colors",
                     itemActive
-                      ? "bg-teal-pale text-secondary"
-                      : "text-foreground hover:bg-teal-pale/60",
+                      ? "bg-surface-mint text-secondary"
+                      : "text-foreground hover:bg-teal-pale/50",
                   )}
                 >
                   <Icon size={14} className="shrink-0 opacity-60" />
@@ -158,10 +158,10 @@ function OverflowMenu({
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "inline-flex h-9 items-center gap-xs rounded-lg px-sm text-sm font-medium transition-colors",
+          "inline-flex h-9 items-center gap-xs rounded-full px-sm text-sm font-semibold transition-colors",
           anyActive
-            ? "bg-teal-pale text-secondary"
-            : "text-foreground-secondary hover:bg-teal-pale hover:text-secondary",
+            ? "bg-surface-mint text-secondary ring-1 ring-inset ring-secondary/10"
+            : "text-foreground-secondary hover:bg-teal-pale/60 hover:text-secondary",
         )}
       >
         <MoreHorizontal className="size-4 shrink-0" />
@@ -199,8 +199,8 @@ function OverflowMenu({
                         className={cn(
                           "flex w-full items-center gap-sm px-tight py-sm text-left text-sm font-medium transition-colors",
                           itemActive
-                            ? "bg-teal-pale text-secondary"
-                            : "text-foreground hover:bg-teal-pale/60",
+                            ? "bg-surface-mint text-secondary"
+                            : "text-foreground hover:bg-teal-pale/50",
                         )}
                       >
                         <Icon
@@ -277,10 +277,10 @@ export default function ProtectedFamilyNav() {
                   ref={active ? activeRef : undefined}
                   href={item.href}
                   className={cn(
-                    "flex shrink-0 touch-manipulation items-center gap-xs self-center whitespace-nowrap rounded-lg px-tight py-sm text-sm font-medium transition-colors",
+                    "flex shrink-0 touch-manipulation items-center gap-xs self-center whitespace-nowrap rounded-full px-md py-2 text-sm font-semibold transition-colors",
                     active
-                      ? "bg-teal-pale text-secondary"
-                      : "text-foreground-secondary hover:bg-teal-pale/70 hover:text-secondary",
+                      ? "bg-surface-mint text-secondary ring-1 ring-inset ring-secondary/10"
+                      : "text-foreground-secondary hover:bg-teal-pale/60 hover:text-secondary",
                   )}
                 >
                   <Icon size={14} className="shrink-0 opacity-70" />

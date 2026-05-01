@@ -87,13 +87,11 @@ export default function DashboardPage() {
   const reduceMotion = useReducedMotion();
 
   const { openCreateProfileFlow } = useCreateProfileFlow({
-    onTrigger: (event) => {
-      console.log("[CreateProfile] triggered from:", event.source);
-    },
+    // Future: forward to analytics.track("profile_creation_started", event)
   });
 
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div className="w-full space-y-2xl">
       {/* ── Dashboard Header (PD-404) ────────────────────────────────── */}
       <DashboardHeader />
 
@@ -107,36 +105,36 @@ export default function DashboardPage() {
 
       {/* ── Health Timeline ──────────────────────────────────────────── */}
       <motion.div
-        className="mb-xl"
+        className="mb-0"
         variants={stagger(80)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-40px" }}
       >
         <motion.div variants={fadeInUp} className="mb-md flex items-center justify-between">
-          <h2 className="text-base font-bold text-foreground">
+          <h2 className="font-display text-lg font-bold text-foreground">
             Health Timeline
           </h2>
           <Link
             href={ROUTES.timeline}
-            className="group flex items-center gap-xs text-xs font-medium text-primary transition-colors hover:text-secondary"
+            className="group flex items-center gap-xs font-sans text-xs font-semibold text-primary transition-colors hover:text-secondary"
           >
             View Full Journey
             <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </motion.div>
 
-        <motion.div
-          variants={fadeInUp}
-          className="flex gap-md overflow-x-auto pb-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+        <motion.div variants={fadeInUp}>
+          <Card>
+            <CardContent className="p-0">
+              <div className="flex gap-md overflow-x-auto px-xl py-lg [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TIMELINE_EVENTS.map((event, i) => (
             <motion.div
               key={event.title}
               variants={fadeInUp}
               whileHover={reduceMotion ? undefined : { y: -2 }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="relative flex min-w-[220px] flex-1 cursor-default items-start gap-tight rounded-lg p-tight transition-colors hover:bg-teal-pale/30"
+              className="relative flex min-w-[220px] flex-1 cursor-default items-start gap-tight rounded-lg p-tight transition-colors hover:bg-teal-pale/40"
             >
               <div className="flex flex-col items-center pt-1">
                 <motion.div
@@ -158,31 +156,34 @@ export default function DashboardPage() {
                 )}
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                   {event.date}
                 </p>
-                <p className="mt-xs text-sm font-semibold text-foreground">
+                <p className="mt-xs font-display text-sm font-semibold text-foreground">
                   {event.title}
                 </p>
-                <p className="text-xs text-primary">{event.subtitle}</p>
+                <p className="font-sans text-xs text-secondary">{event.subtitle}</p>
               </div>
             </motion.div>
           ))}
+              </div>
+            </CardContent>
+          </Card>
         </motion.div>
       </motion.div>
 
       {/* ── Bottom Grid: Recent Uploads + Pending Requests ───────────── */}
       <motion.div
-        className="grid gap-md lg:grid-cols-[1fr_380px]"
+        className="mb-0 grid grid-cols-1 gap-md lg:grid-cols-12 lg:gap-x-lg"
         variants={stagger(100)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-40px" }}
       >
         {/* Recent Vault Uploads */}
-        <motion.div variants={fadeInUp}>
+        <motion.div variants={fadeInUp} className="lg:col-span-8">
           <div className="mb-md flex items-center justify-between">
-            <h2 className="text-base font-bold text-foreground">
+            <h2 className="font-display text-lg font-bold text-foreground">
               Recent Vault Uploads
             </h2>
             <motion.button
@@ -198,8 +199,9 @@ export default function DashboardPage() {
           </div>
 
           <Card>
+            <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left font-sans text-sm">
                 <thead>
                   <tr className="border-b border-border/60">
                     <th className="px-md py-tight text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
@@ -253,12 +255,13 @@ export default function DashboardPage() {
                 </tbody>
               </table>
             </div>
+            </CardContent>
           </Card>
         </motion.div>
 
         {/* Pending Requests */}
-        <motion.div variants={fadeInUp}>
-          <h2 className="mb-md text-base font-bold text-foreground">
+        <motion.div variants={fadeInUp} className="lg:col-span-4">
+          <h2 className="mb-md font-display text-lg font-bold text-foreground">
             Pending Requests
           </h2>
 
@@ -271,7 +274,7 @@ export default function DashboardPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.1 }}
               >
-                <Card className="transition-shadow hover:shadow-md">
+                <Card className="transition-colors hover:border-border/90">
                   <CardContent className="flex flex-col gap-tight">
                     <div className="flex items-start justify-between gap-sm">
                       <div className="min-w-0 flex-1">

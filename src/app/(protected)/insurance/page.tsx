@@ -3,6 +3,7 @@ import PageShell from "@/components/ui/PageShell";
 export default function InsurancePage() {
   return (
     <PageShell
+      kicker="Coverage"
       title="Insurance"
       description="Manage insurance information and claims."
       badge="Placeholder"

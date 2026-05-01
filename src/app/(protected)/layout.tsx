@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import QueryProvider from "@/components/providers/QueryProvider";
 import ProtectedShell from "@/components/ui/ProtectedShell";
 
 export default function ProtectedLayout({
@@ -7,5 +8,9 @@ export default function ProtectedLayout({
 }: {
   children: ReactNode;
 }) {
-  return <ProtectedShell>{children}</ProtectedShell>;
+  return (
+    <QueryProvider>
+      <ProtectedShell>{children}</ProtectedShell>
+    </QueryProvider>
+  );
 }
