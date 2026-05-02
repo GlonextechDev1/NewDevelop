@@ -1,7 +1,13 @@
 import {
+  BadgePlus,
+  ClipboardPlus,
+  FileUp,
   FlaskConical,
   HeartPulse,
+  Hospital,
+  ShieldCheck,
   Pill,
+  Syringe,
   Stethoscope,
   TrendingUp,
   type LucideIcon,
@@ -13,9 +19,10 @@ export type TimelineEventKind =
   | "lab-result"
   | "prescription"
   | "procedure"
-  | "admission"
-  | "referral"
-  | "milestone";
+  | "hospital-stay"
+  | "vaccine"
+  | "insurance-event"
+  | "uploaded-document";
 
 export interface TimelineProfileOption {
   id: string;
@@ -26,6 +33,7 @@ export interface TimelineProfileOption {
 export type TimelineChipTone = "primary" | "success" | "warning" | "trust";
 
 export interface TimelineEventAction {
+  id: string;
   label: string;
   href: string;
 }
@@ -40,20 +48,95 @@ export interface TimelineEvent {
   id: string;
   kind: TimelineEventKind;
   title: string;
+  /** Provider, facility, or source system associated with the event. */
   source: string;
   dateLabel: string;
-  /** Short uppercase classifier shown as a Badge (e.g. "Visit", "Lab", "Med"). */
-  tag: string;
-  icon: LucideIcon;
+  /** Optional override for the category label derived from kind. */
+  tag?: string;
+  /** Optional override for the category icon derived from kind. */
+  icon?: LucideIcon;
   /** Optional descriptive paragraph. Some rows (e.g. prescriptions) may omit this. */
   summary?: string;
-  /** Optional inline action ("View Report →") shown at the end of the description row. */
+  /** Legacy single action path; prefer quickActions for new timeline cards. */
   action?: TimelineEventAction;
+  /** Optional reusable quick actions shown in the event card footer. */
+  quickActions?: TimelineEventAction[];
   /** Optional pill-shaped chip with a leading colored dot (e.g. medication name). */
   chip?: TimelineEventChip;
-  /** Tailwind tokens for the icon container (background + foreground). */
+  /** Optional override for the icon tone derived from kind. */
+  toneClassName?: string;
+  /** Future owner label for grouped-by-profile cards. */
+  profileOwner?: string;
+  /** Future linked document count for card metadata/actions. */
+  linkedDocumentsCount?: number;
+}
+
+export interface TimelineCategoryMeta {
+  label: string;
+  description: string;
+  icon: LucideIcon;
   toneClassName: string;
 }
+
+export const TIMELINE_CATEGORY_META: Record<
+  TimelineEventKind,
+  TimelineCategoryMeta
+> = {
+  consultation: {
+    label: "Consult",
+    description: "Clinical consultation event",
+    icon: Stethoscope,
+    toneClassName: "text-primary",
+  },
+  diagnosis: {
+    label: "Dx",
+    description: "Diagnosis event",
+    icon: ClipboardPlus,
+    toneClassName: "text-warning",
+  },
+  "lab-result": {
+    label: "Lab",
+    description: "Laboratory result event",
+    icon: FlaskConical,
+    toneClassName: "text-secondary",
+  },
+  prescription: {
+    label: "Med",
+    description: "Prescription event",
+    icon: Pill,
+    toneClassName: "text-trust",
+  },
+  procedure: {
+    label: "Procedure",
+    description: "Medical procedure event",
+    icon: BadgePlus,
+    toneClassName: "text-primary",
+  },
+  "hospital-stay": {
+    label: "Hospital Stay",
+    description: "Hospital stay event",
+    icon: Hospital,
+    toneClassName: "text-error",
+  },
+  vaccine: {
+    label: "Vaccine",
+    description: "Vaccine event",
+    icon: Syringe,
+    toneClassName: "text-success",
+  },
+  "insurance-event": {
+    label: "Insurance",
+    description: "Insurance event",
+    icon: ShieldCheck,
+    toneClassName: "text-trust",
+  },
+  "uploaded-document": {
+    label: "Upload",
+    description: "Uploaded standalone document event",
+    icon: FileUp,
+    toneClassName: "text-secondary",
+  },
+};
 
 export interface TimelineFilterOption {
   id: string;
@@ -99,11 +182,14 @@ const timelinePageSeedData: TimelinePageData = {
       title: "Cardiology Consultation",
       source: "St. Jude Medical Center",
       dateLabel: "Oct 12, 2024",
-      tag: "Visit",
-      icon: Stethoscope,
       summary:
         "Annual cardiac stress test and echocardiogram completed. All functional parameters remain within optimal elite thresholds. Next checkup recommended in 12 months.",
-      toneClassName: "text-primary",
+      profileOwner: "Self",
+      linkedDocumentsCount: 2,
+      quickActions: [
+        { id: "view-record", label: "View Record", href: "#" },
+        { id: "view-documents", label: "View Documents", href: "#" },
+      ],
     },
     {
       id: "metabolic-panel",
@@ -111,11 +197,13 @@ const timelinePageSeedData: TimelinePageData = {
       title: "Comprehensive Metabolic Panel",
       source: "NEXUS Central Labs",
       dateLabel: "Sep 28, 2024",
-      tag: "Lab",
-      icon: FlaskConical,
       summary: "42 biomarkers analyzed. Cholesterol ratios improved by 14%.",
-      action: { label: "View Report", href: "#" },
-      toneClassName: "text-primary",
+      profileOwner: "Self",
+      linkedDocumentsCount: 1,
+      quickActions: [
+        { id: "view-report", label: "View Report", href: "#" },
+        { id: "share", label: "Share", href: "#" },
+      ],
     },
     {
       id: "prescription",
@@ -123,10 +211,80 @@ const timelinePageSeedData: TimelinePageData = {
       title: "Prescription Renewal",
       source: "Dr. A. Vance",
       dateLabel: "Sep 15, 2024",
-      tag: "Med",
-      icon: Pill,
       chip: { label: "Atorvastatin 20mg", tone: "success" },
-      toneClassName: "text-primary",
+      profileOwner: "Self",
+      linkedDocumentsCount: 0,
+      quickActions: [{ id: "view-record", label: "View Record", href: "#" }],
+    },
+    {
+      id: "procedure",
+      kind: "procedure",
+      title: "Dermatology Procedure",
+      source: "Northbank Outpatient Clinic",
+      dateLabel: "Aug 04, 2024",
+      summary:
+        "Minor excision completed with no complications. Follow-up wound review scheduled.",
+      profileOwner: "Self",
+      linkedDocumentsCount: 3,
+      quickActions: [
+        { id: "view-record", label: "View Record", href: "#" },
+        { id: "view-documents", label: "View Documents", href: "#" },
+      ],
+    },
+    {
+      id: "hospital-stay",
+      kind: "hospital-stay",
+      title: "Overnight Observation",
+      source: "St. Jude Medical Center",
+      dateLabel: "Jul 18, 2024",
+      summary:
+        "Observation stay completed after dehydration episode. Discharged stable with follow-up instructions.",
+      profileOwner: "Self",
+      linkedDocumentsCount: 4,
+      quickActions: [
+        { id: "view-discharge", label: "View Discharge", href: "#" },
+        { id: "share", label: "Share", href: "#" },
+      ],
+    },
+    {
+      id: "vaccine",
+      kind: "vaccine",
+      title: "Influenza Vaccine",
+      source: "NEXUS Partner Pharmacy",
+      dateLabel: "Jun 02, 2024",
+      summary:
+        "Seasonal influenza vaccine administered and immunization record updated.",
+      profileOwner: "Self",
+      linkedDocumentsCount: 1,
+      quickActions: [{ id: "view-record", label: "View Record", href: "#" }],
+    },
+    {
+      id: "insurance-event",
+      kind: "insurance-event",
+      title: "Claim Approved",
+      source: "Guardian Health Plan",
+      dateLabel: "May 20, 2024",
+      chip: { label: "Approved", tone: "success" },
+      summary:
+        "Cardiology consultation claim processed and linked to the original visit record.",
+      profileOwner: "Self",
+      linkedDocumentsCount: 1,
+      quickActions: [{ id: "view-claim", label: "View Claim", href: "#" }],
+    },
+    {
+      id: "uploaded-document",
+      kind: "uploaded-document",
+      title: "Standalone Document Upload",
+      source: "Manual Upload",
+      dateLabel: "Apr 12, 2024",
+      summary:
+        "External medical PDF uploaded to the vault and awaiting structured classification.",
+      profileOwner: "Self",
+      linkedDocumentsCount: 1,
+      quickActions: [
+        { id: "open-document", label: "Open Document", href: "#" },
+        { id: "classify", label: "Classify", href: "#" },
+      ],
     },
   ],
   filters: [

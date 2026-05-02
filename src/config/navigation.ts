@@ -1,4 +1,5 @@
 import {
+  Archive,
   FileText,
   Heart,
   HelpCircle,
@@ -77,14 +78,13 @@ export const NAVIGATION: NavGroup[] = [
   },
   {
     label: "Family Vault",
-    items: [
-      { label: "Family Vault", href: ROUTES.familyVault, icon: Users },
-    ],
+    items: [{ label: "Family Vault", href: ROUTES.familyVault, icon: Users }],
   },
   {
     label: "Records & Timeline",
     items: [
       { label: "Uploads", href: ROUTES.uploads, icon: Upload },
+      { label: "Incoming Vault", href: ROUTES.incomingVault, icon: Archive },
       { label: "Timeline", href: ROUTES.timeline, icon: FileText },
     ],
   },

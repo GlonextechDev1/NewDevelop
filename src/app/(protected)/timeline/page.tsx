@@ -19,7 +19,12 @@ export default function TimelinePage() {
 
       <section className="gap-xl grid xl:grid-cols-[minmax(0,1fr)_340px]">
         <main className="min-w-0">
-          <TimelineEventFeed eraLabel={eraLabel} events={events} />
+          <TimelineEventFeed
+            eraLabel={eraLabel}
+            events={events}
+            filters={filters}
+            totalEventCount={events.length}
+          />
         </main>
 
         <aside className="xl:sticky xl:top-[calc(var(--protected-topnav-height,4rem)+1rem)] xl:self-start">

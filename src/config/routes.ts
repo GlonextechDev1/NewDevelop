@@ -20,6 +20,7 @@ export const ROUTES = {
   familyVaultUiStandardsScreen: (screenId: string) =>
     `/family-vault/ui-standards/${screenId}`,
   uploads: "/uploads",
+  incomingVault: "/incoming-vault",
   timeline: "/timeline",
   requests: "/requests",
   requestDetail: (requestId: string) => `/requests/${requestId}`,
@@ -69,4 +70,3 @@ export function uploadsHref(options?: {
   const q = p.toString();
   return q ? `${ROUTES.uploads}?${q}` : ROUTES.uploads;
 }
-
